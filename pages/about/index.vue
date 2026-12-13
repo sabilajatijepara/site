@@ -261,7 +261,7 @@ useHead({
     // === ORGANIZATION SCHEMA ===
     {
       type: "application/ld+json",
-      children: JSON.stringify({
+      innerHTML: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "Sabilajati Mebel Jepara",
@@ -297,7 +297,7 @@ useHead({
     // === WEBPAGE SCHEMA ===
     {
       type: "application/ld+json",
-      children: JSON.stringify({
+      innerHTML: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "About Us - Sabilajati Mebel Jepara",
@@ -319,7 +319,7 @@ useHead({
     // === BREADCRUMB SCHEMA ===
     {
       type: "application/ld+json",
-      children: JSON.stringify({
+      innerHTML: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [

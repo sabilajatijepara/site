@@ -77,17 +77,13 @@ const customers = [
 ]
 </script>
 
-<style lang="css">
+<style scoped>
 swiper-container::part(button-prev),
 swiper-container::part(button-next) {
-  color: white;
+  color: #111827;
 }
 swiper-container::part(pagination-bullet-active) {
-  background: white;
-  color: white;
-}
-.swiper-button-next,
-.swiper-button-prev {
-  background-color: #000;
+  background: #2563eb;
+  color: #2563eb;
 }
 </style>

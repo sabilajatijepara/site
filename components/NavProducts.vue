@@ -58,22 +58,21 @@
         <div class="flex flex-col space-y-2 px-4 -mt-8 text-md">
         <NuxtLinkLocale to="/categories/home-living" class="hover:opacity-70" @click="toggleMenu">Home Living</NuxtLinkLocale>
         <NuxtLinkLocale to="/categories/cafe-resto" class="hover:opacity-70" @click="toggleMenu">Cafe & Resto</NuxtLinkLocale>
-        <NuxtLinkLocale to="/categories/gazebo" class="hover:opacity-70" @click="toggleMenu">Structures</NuxtLinkLocale>
-        <NuxtLinkLocale to="/categories/bungalows" class="hover:opacity-70" @click="toggleMenu">Institutions</NuxtLinkLocale>
+        <NuxtLinkLocale to="/categories/structures" class="hover:opacity-70" @click="toggleMenu">Structures</NuxtLinkLocale>
+        <NuxtLinkLocale to="/categories/institutions" class="hover:opacity-70" @click="toggleMenu">Institutions</NuxtLinkLocale>
         </div>
 
         <hr class="h-px my-4 bg-gray-200 border-0">
 
         <!-- CTA & Language -->
-        <a href="https://wa.me/6285225208256" target="_blank"
-           class="bg-green-700 text-black px-4 py-5 h-10 flex items-center justify-center font-medium mb-4 text-white rounded-full">
+        <a href="https://wa.me/6285225208256" target="_blank" rel="noopener noreferrer"
+           class="bg-green-700 px-4 py-5 h-10 flex items-center justify-center font-medium mb-4 text-white rounded-full">
           Order via WhatsApp
         </a>
-        <!--<div class="flex space-x-4 text-sm">
-          <NuxtLink to="/">ENGLISH</NuxtLink>
-          <span>|</span>
-          <NuxtLink to="/id">INDONESIA</NuxtLink>
-        </div>-->
+        <div class="flex items-center space-x-3 text-sm font-semibold">
+          <NuxtLink :to="switchLocalePath('en')" @click="toggleMenu" class="px-3 py-1 rounded-full border border-gray-300">ENGLISH</NuxtLink>
+          <NuxtLink :to="switchLocalePath('id')" @click="toggleMenu" class="px-3 py-1 rounded-full border border-gray-300">INDONESIA</NuxtLink>
+        </div>
       </div>
     </div>
   </transition>
@@ -82,6 +81,10 @@
 
 <script>
 export default {
+  setup() {
+    const switchLocalePath = useSwitchLocalePath();
+    return { switchLocalePath };
+  },
   data() {
     return {
       isMenuOpen: false,
@@ -215,7 +218,7 @@ export default {
   mounted() {
     this.observeSections();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     document.body.classList.remove("overflow-hidden");
   },
 };

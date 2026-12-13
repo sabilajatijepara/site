@@ -29,9 +29,10 @@
           v-for="(img, i) in product.imageURL"
           :key="i"
           :src="toWebP(img, 120, 120)"
+          :alt="`${displayName} thumbnail ${i + 1}`"
           @click="activeImage = img"
           :class="[
-            'rounded-xl cursor-pointer w-20 h-20 border',
+            'rounded-xl cursor-pointer w-20 h-20 object-cover border',
             activeImage === img ? 'border-black' : 'grayscale opacity-70 hover:opacity-100'
           ]"
         />
@@ -96,8 +97,8 @@ const apiUrl = computed(() =>
 // FETCH PRODUCT (SSR SAFE)
 const { data: product, pending, error } = await useFetch(apiUrl)
 
-if (error.value) {
-  throw createError({ statusCode: 404 })
+if (error.value || !product.value || (!product.value.name && !product.value.name_en)) {
+  throw createError({ statusCode: 404, statusMessage: 'Product not found' })
 }
 
 const activeImage = ref('')
@@ -107,24 +108,41 @@ watchEffect(() => {
   }
 })
 
+const defaultOgImage = 'https://res.cloudinary.com/doninmxbl/image/upload/kquaxae4iakjge8rlve6.png'
+
 const seoImage = computed(() => {
-  if (!activeImage.value) return ''
-  return activeImage.value.replace('/upload/', '/upload/f_auto,q_auto/')
+  const img = activeImage.value || product.value?.imageURL?.[0]
+  if (!img) return defaultOgImage
+  return img.replace('/upload/', '/upload/f_auto,q_auto/')
+})
+
+const seoImages = computed(() => {
+  const list = product.value?.imageURL || []
+  if (!list.length) return [defaultOgImage]
+  return list.map((img) => img.replace('/upload/', '/upload/f_auto,q_auto/'))
 })
 
 
 // MULTI LANGUAGE
 const displayName = computed(() =>
-  locale.value === 'id'
+  (locale.value === 'id'
     ? product.value?.name
-    : product.value?.name_en || product.value?.name
+    : product.value?.name_en || product.value?.name) || 'Product'
 )
 
 const displayDesc = computed(() =>
-  locale.value === 'id'
+  (locale.value === 'id'
     ? product.value?.description
-    : product.value?.desc_en || product.value?.description
+    : product.value?.desc_en || product.value?.description) || ''
 )
+
+const cleanMetaDesc = computed(() => {
+  const text = displayDesc.value.replace(/\s+/g, ' ').trim()
+  if (text) return text.slice(0, 160)
+  return locale.value === 'id'
+    ? `${displayName.value} dari Sabilajati Mebel Jepara. Furnitur kayu jati berkualitas dan custom sesuai kebutuhan Anda.`
+    : `${displayName.value} by Sabilajati Mebel Jepara. Quality handcrafted wooden furniture tailored for your space.`
+})
 
 
 // AUTO REDIRECT SLUG (SEO SAFETY)
@@ -143,52 +161,139 @@ watchEffect(() => {
 })
 
 // SEO
-const canonicalUrl = computed(() =>
-  locale.value === 'id'
-    ? `https://sabilajati.com/id/products/${slug.value}`
-    : `https://sabilajati.com/products/${slug.value}`
-)
+const baseUrl = 'https://sabilajati.com'
+const idSlug = computed(() => product.value?.slug || slug.value)
+const enSlug = computed(() => product.value?.slug_en || product.value?.slug || slug.value)
+
+const idUrl = computed(() => `${baseUrl}/id/products/${idSlug.value}`)
+const enUrl = computed(() => `${baseUrl}/products/${enSlug.value}`)
+const canonicalUrl = computed(() => (locale.value === 'id' ? idUrl.value : enUrl.value))
 
 useHead(() => ({
   title: `${displayName.value} - Sabilajati Mebel Jepara`,
   meta: [
-    { name: 'description', content: displayDesc.value?.slice(0, 150) },
+    { name: 'description', content: cleanMetaDesc.value },
+    { name: 'robots', content: 'index, follow' },
 
-    // OG
-    { property: 'og:title', content: displayName.value },
-    { property: 'og:description', content: displayDesc.value?.slice(0, 150) },
-    { property: 'og:image', content: seoImage.value },
+    // Open Graph
+    { property: 'og:site_name', content: 'Sabilajati Mebel Jepara' },
+    { property: 'og:locale', content: locale.value === 'id' ? 'id_ID' : 'en_US' },
+    { property: 'og:locale:alternate', content: locale.value === 'id' ? 'en_US' : 'id_ID' },
     { property: 'og:type', content: 'product' },
+    { property: 'og:url', content: canonicalUrl.value },
+    { property: 'og:title', content: `${displayName.value} - Sabilajati Mebel Jepara` },
+    { property: 'og:description', content: cleanMetaDesc.value },
+    { property: 'og:image', content: seoImage.value },
+    { property: 'og:image:alt', content: displayName.value },
+    ...(product.value?.price
+      ? [
+          { property: 'product:price:amount', content: String(product.value.price) },
+          { property: 'product:price:currency', content: 'IDR' }
+        ]
+      : []),
 
     // Twitter
     { name: 'twitter:card', content: 'summary_large_image' },
-    { name: 'twitter:image', content: seoImage.value }
+    { name: 'twitter:title', content: `${displayName.value} - Sabilajati Mebel Jepara` },
+    { name: 'twitter:description', content: cleanMetaDesc.value },
+    { name: 'twitter:image', content: seoImage.value },
+    { name: 'twitter:image:alt', content: displayName.value }
   ],
   link: [
     { rel: 'canonical', href: canonicalUrl.value },
-    { rel: 'alternate', hreflang: 'id', href: `https://sabilajati.com/id/products/${product.value?.slug}` },
-    { rel: 'alternate', hreflang: 'en', href: `https://sabilajati.com/products/${product.value?.slug_en}` }
+    { rel: 'alternate', hreflang: 'id', href: idUrl.value },
+    { rel: 'alternate', hreflang: 'en', href: enUrl.value },
+    { rel: 'alternate', hreflang: 'x-default', href: enUrl.value }
   ],
   script: [
     {
       type: 'application/ld+json',
-      children: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Product",
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Product',
         name: displayName.value,
-        image: seoImage.value,
-        description: displayDesc.value?.slice(0, 150),
+        image: seoImages.value,
+        description: cleanMetaDesc.value,
+        sku: enSlug.value,
+        url: canonicalUrl.value,
         brand: {
-          "@type": "Brand",
-          name: "Sabilajati Mebel Jepara"
+          '@type': 'Brand',
+          name: 'Sabilajati Mebel Jepara'
         },
         offers: {
-          "@type": "Offer",
-          priceCurrency: "IDR",
-          price: product.value?.price || "0",
-          availability: "https://schema.org/InStock",
-          url: canonicalUrl.value
-        }
+          '@type': 'Offer',
+          priceCurrency: 'IDR',
+          ...(product.value?.price ? { price: product.value.price } : {}),
+          availability: 'https://schema.org/InStock',
+          url: canonicalUrl.value,
+          seller: {
+            '@type': 'Organization',
+            name: 'Sabilajati Mebel Jepara'
+          },
+          shippingDetails: {
+            '@type': 'OfferShippingDetails',
+            shippingDestination: {
+              '@type': 'DefinedRegion',
+              addressCountry: 'ID'
+            },
+            deliveryTime: {
+              '@type': 'ShippingDeliveryTime',
+              handlingTime: {
+                '@type': 'QuantitativeValue',
+                minValue: 14,
+                maxValue: 42,
+                unitCode: 'DAY'
+              },
+              transitTime: {
+                '@type': 'QuantitativeValue',
+                minValue: 3,
+                maxValue: 14,
+                unitCode: 'DAY'
+              }
+            }
+          },
+          hasMerchantReturnPolicy: {
+            '@type': 'MerchantReturnPolicy',
+            applicableCountry: 'ID',
+            returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+            merchantReturnDays: 1,
+            returnMethod: 'https://schema.org/ReturnByMail',
+            returnFees: 'https://schema.org/FreeReturn'
+          }
+        },
+        ...(product.value?.aggregateRating
+          ? { aggregateRating: product.value.aggregateRating }
+          : {}),
+        ...(product.value?.reviews?.length
+          ? { review: product.value.reviews }
+          : {})
+      })
+    },
+    {
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: locale.value === 'id' ? 'Beranda' : 'Home',
+            item: locale.value === 'id' ? `${baseUrl}/id` : baseUrl
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: locale.value === 'id' ? 'Produk' : 'Products',
+            item: locale.value === 'id' ? `${baseUrl}/id/products` : `${baseUrl}/products`
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: displayName.value,
+            item: canonicalUrl.value
+          }
+        ]
       })
     }
   ]
@@ -215,18 +320,10 @@ function goBack () {
   history.length > 1 ? history.back() : navigateTo('/products')
 }
 
+const { toWebP } = useCloudinary()
+
 function formatPrice (price) {
   if (!price) return 'Price: Contact us'
   return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(price)
-}
-
-function toWebP (url, w, h) {
-  if (!url) return ''
-  let out = url.replace('/upload/', '/upload/f_webp/')
-  if (w || h) {
-    const size = [`w_${w}`, `h_${h}`, 'c_fill'].filter(Boolean).join(',')
-    out = out.replace('/upload/', `/upload/${size}/`)
-  }
-  return out
 }
 </script>

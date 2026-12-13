@@ -9,45 +9,63 @@
           </div>
           <div class="py-2"></div>
           <div class="text-sm">
-            We are manufacturers of school tables and chairs, cafe tables and chairs, as well as gazebos and bungalows.
+            {{ $t('AboutFoo') }}
           </div>
-          <div class="py-4 text-2xl space-x-4">
-            <NuxtLink>
-              <Icon name="tabler:brand-linktree"/>
-            </NuxtLink>
-            <NuxtLink>
-              <Icon name="tabler:brand-tiktok"/>
-            </NuxtLink>
-            <NuxtLink>
+          <div class="py-4 text-2xl space-x-4 flex items-center">
+            <a
+              href="https://www.facebook.com/sabilajatimebeljepara"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook Sabilajati"
+              class="hover:opacity-80 transition"
+            >
+              <Icon name="tabler:brand-facebook"/>
+            </a>
+            <a
+              href="https://wa.me/6285225208256"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp Sabilajati"
+              class="hover:opacity-80 transition"
+            >
+              <Icon name="tabler:brand-whatsapp"/>
+            </a>
+            <a
+              href="https://www.instagram.com/sabilajati_jepara"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram Sabilajati"
+              class="hover:opacity-80 transition"
+            >
               <Icon name="tabler:brand-instagram"/>
-            </NuxtLink>
+            </a>
           </div>
         </div>
         <div class="flex flex-col">
-          <div class="text-sm text-white -mb-2">Quick Links</div>
+          <div class="text-sm text-white -mb-2">{{ $t('footer.quickLinks') }}</div>
           <div class="grid grid-cols-3 md:grid-cols-4 py-4 gap-4 text-white">
             <div>
-              <NuxtLink to="/" class="font-bold text-xl">Home.</NuxtLink>
+              <NuxtLinkLocale to="/" class="font-bold text-xl hover:underline">{{ $t('Home') }}.</NuxtLinkLocale>
             </div>
             <div>
-              <NuxtLink to="/about" class="font-bold text-xl">About.</NuxtLink>
+              <NuxtLinkLocale to="/about" class="font-bold text-xl hover:underline">{{ $t('About') }}.</NuxtLinkLocale>
             </div>
             <div>
-              <NuxtLink to="/products" class="font-bold text-xl">Products.</NuxtLink>
+              <NuxtLinkLocale to="/products" class="font-bold text-xl hover:underline">Products.</NuxtLinkLocale>
             </div>
             <div>
-              <NuxtLink to="/projects" class="font-bold text-xl">Projects.</NuxtLink>
+              <NuxtLinkLocale to="/projects" class="font-bold text-xl hover:underline">{{ $t('Projects') }}.</NuxtLinkLocale>
             </div>
             <div>
-              <NuxtLink to="https://blog.sabilajati.com" class="font-bold text-xl">Blog.</NuxtLink>
+              <a href="https://blog.sabilajati.com" target="_blank" rel="noopener noreferrer" class="font-bold text-xl hover:underline">Blog.</a>
             </div>
             <div>
-              <NuxtLink to="/contacts" class="font-bold text-xl">Contact.</NuxtLink>
+              <NuxtLinkLocale to="/contacts" class="font-bold text-xl hover:underline">{{ $t('Contact') }}.</NuxtLinkLocale>
             </div>
           </div>
           <div class="py-6"></div>
           <div class="flex flex-col text-white">
-            <div class="font-bold text-xl">Contact Us</div>
+            <div class="font-bold text-xl">{{ $t('footer.contactUs') }}</div>
             <div class="py-3">
               <div class="space-x-1.5">
                 <Icon name="material-symbols:call-outline"/> <span>(+62) 85225208256</span>

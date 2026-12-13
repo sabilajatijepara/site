@@ -2,7 +2,7 @@
   <section class="py-12 bg-white">
     <div class="max-w-6xl mx-auto px-4">
       <h2 class="text-center font-bold text-3xl md:text-4xl mb-8">
-        Our Clients
+        {{ $t('home.ourClients') }}
       </h2>
       <div class="relative w-full">
         <Swiper
@@ -26,18 +26,19 @@
         >
             <SwiperSlide v-for="(client, index) in clients" :key="index">
             <div class="flex items-center justify-center h-32">
-                <!-- Jika ada logo, tampilkan logo -->
+                <!-- Jika ada logo dan belum error, tampilkan logo -->
                 <img
-                v-if="client.logo"
+                v-if="client.logo && !failedLogos[client.name]"
                 :src="client.logo"
                 :alt="client.name"
                 loading="lazy"
-                class="h-full object-contain object-contain max-h-20 max-w-full grayscale hover:grayscale-0 transition duration-300"
+                @error="failedLogos[client.name] = true"
+                class="h-full object-contain max-h-20 max-w-full grayscale hover:grayscale-0 transition duration-300"
                 />
-                <!-- Jika tidak ada logo, tampilkan teks -->
+                <!-- Jika tidak ada logo atau gagal dimuat, tampilkan teks -->
                 <span
                 v-else
-                class="text-lg font-semibold text-gray-700 dark:text-white hover:text-blue-600 transition text-center"
+                class="text-lg font-semibold text-gray-700 hover:text-blue-600 transition text-center px-2"
                 >
                 {{ client.name }}
                 </span>
@@ -52,10 +53,13 @@
 </template>
 
 <script setup>
+import { reactive } from 'vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/autoplay'
+
+const failedLogos = reactive({})
 // Data campuran logo dan teks
 const clients = [
   {

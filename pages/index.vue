@@ -9,19 +9,18 @@
     <div class="py-2 md:py-4"></div>
     <section class="px-6 container mx-auto max-w-4xl">
       <div class="text-3xl md:text-5xl lg:text-6xl font-bold font-jakarta" data-aos="fade-up">
-        Crafting Exceptional <span class="text-blue-600">Furniture Experience</span>
+        {{ $t('home.introTitlePrefix') }} <span class="text-blue-600">{{ $t('home.introTitleHighlight') }}</span>
       </div>
       <div class="py-4"></div>
       <div class="lg:text-xl" data-aos="fade-up">
-        After many years, Sabilajati has been at the forefront of contemporary furniture design, creating pieces that blend functionality with aesthetic appeal. Our mission is to transform spaces into comfortable, stylish environments that inspire productivity
-        and relaxation.
+        {{ $t('home.introDesc') }}
       </div>
       <div class="py-3"></div>
       <div data-aos="fade-up">
         <NuxtLinkLocale to="/products"
           class="text-base lg:text-xl bg-gradient-to-r from-blue-500 to-blue-800 px-3 py-2 lg:px-6 lg:py-4 rounded-full text-white hover:from-blue-800 hover:to-blue-500 transition hover:shadow-lg hover:shadow-blue-400"
         >
-          See Product Catalog
+          {{ $t('home.seeCatalog') }}
         </NuxtLinkLocale>
       </div>
       <div class="py-3"></div>
@@ -39,9 +38,9 @@
           </div>
           <div class="py-2"></div>
           <div>
-            <p class="text-xl font-bold">Innovative Design</p>
+            <p class="text-xl font-bold">{{ $t('home.features.designTitle') }}</p>
             <div class="py-2"></div>
-            <p>Pushing boundaries with contemporary aesthetics and functionality</p>
+            <p>{{ $t('home.features.designDesc') }}</p>
           </div>
         </div>
         <div
@@ -53,9 +52,9 @@
           </div>
           <div class="py-2"></div>
           <div>
-            <p class="text-xl font-bold">Quality Craftmanship</p>
+            <p class="text-xl font-bold">{{ $t('home.features.qualityTitle') }}</p>
             <div class="py-2"></div>
-            <p>Meticulous attention to detail and premium materials.</p>
+            <p>{{ $t('home.features.qualityDesc') }}</p>
           </div>
         </div>
         <div
@@ -67,9 +66,9 @@
           </div>
           <div class="py-2"></div>
           <div>
-            <p class="text-xl font-bold">Sustanaibility</p>
+            <p class="text-xl font-bold">{{ $t('home.features.sustainTitle') }}</p>
             <div class="py-2"></div>
-            <p>Eco-friendly materials and responsible manufacturing practices.</p>
+            <p>{{ $t('home.features.sustainDesc') }}</p>
           </div>
         </div>
         <div
@@ -81,9 +80,9 @@
           </div>
           <div class="py-2"></div>
           <div>
-            <p class="text-xl font-bold">Customer Focus</p>
+            <p class="text-xl font-bold">{{ $t('home.features.focusTitle') }}</p>
             <div class="py-2"></div>
-            <p>Dedicated to exceeding expectations with personalized service.</p>
+            <p>{{ $t('home.features.focusDesc') }}</p>
           </div>
         </div>
       </div>
@@ -93,39 +92,35 @@
       <div class="container mx-auto px-6">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div
-            class="md:col-span-2 bg-blue-300/50 rounded-2xl py-12 px-4  bg-cover h-full"
+            class="md:col-span-2 bg-blue-300/50 rounded-2xl py-12 px-4 bg-cover bg-center min-h-[220px] md:min-h-[260px] h-full"
             style="
               background-image: url('https://res.cloudinary.com/dwn4gzaqp/image/upload/c_fill,ar_16:9,g_auto/v1753250372/download_1_tr4cxr.webp');
             "
             data-aos="fade-up"
           >
-            <div class=""></div>
           </div>
           <div
             class="md:col-span-1 bg-black rounded-2xl py-6 px-4 text-white hover:-translate-y-2 transition duration-300 ease-in-out"
             data-aos="fade-up"
           >
-            <div class="font-bold text-2xl">Our Vision</div>
+            <div class="font-bold text-2xl">{{ $t('home.visionTitle') }}</div>
             <div class="py-2"></div>
             <div>
-              Delivering the best service, becoming the leading furniture company of choice,
-              and being a reliable partner in providing solutions for clients' furniture needs.
+              {{ $t('home.visionDesc') }}
             </div>
           </div>
           <div
             class="md:col-span-1 bg-gradient-to-r from-blue-600 to-blue-400 rounded-2xl py-6 px-4 text-white hover:-translate-y-2 transition duration-300 ease-in-out"
             data-aos="fade-up"
           >
-            <div class="font-bold text-2xl">Our Mission</div>
+            <div class="font-bold text-2xl">{{ $t('home.missionTitle') }}</div>
             <div class="py-2"></div>
             <div>
-              Deliver innovative project execution, prioritize the quality of every product we
-              create, and uphold responsibility, transparency, and reliability in all aspects
-              of our work.
+              {{ $t('home.missionDesc') }}
             </div>
           </div>
           <div
-            class="md:col-span-2 bg-blue-300/50 rounded-2xl py-12 px-4  bg-cover h-auto"
+            class="md:col-span-2 bg-blue-300/50 rounded-2xl py-12 px-4 bg-cover bg-center min-h-[220px] md:min-h-[260px] h-full"
             style="
               background-image: url('https://res.cloudinary.com/dwn4gzaqp/image/upload/c_fill,ar_16:9,g_auto/v1750855824/living_room_uxhsfe.webp');"
             data-aos="fade-up"
@@ -138,16 +133,15 @@
       <div class="container mx-auto py-6 px-4">
         <div class="py-4"></div>
         <div class="text-center font-bold text-3xl md:text-4xl" data-aos="fade-up">
-          Our
+          {{ $t('home.collectionsPrefix') }}
           <span
             class="bg-gradient-to-r from-blue-500 to-blue-700 bg-clip-text text-transparent"
-            >Collections</span
+            >{{ $t('home.collectionsHighlight') }}</span
           >
         </div>
         <div class="py-2 md:py-4"></div>
         <div class="text-center text-md" data-aos="fade-up">
-          Explore our diverse range of furniture collections designed for different spaces and
-          needs.
+          {{ $t('home.collectionsDesc') }}
         </div>
         <div class="py-4 px-4 md:py-8" data-aos="fade-up">
           <CollectionsGrid />
@@ -158,15 +152,15 @@
       <div>
         <div class="py-4"></div>
         <div class="text-center font-bold text-3xl md:text-4xl" data-aos="fade-up">
-          New
+          {{ $t('home.newProductsPrefix') }}
           <span
             class="bg-gradient-to-r from-blue-500 to-blue-700 bg-clip-text text-transparent"
-            >Products</span
+            >{{ $t('home.newProductsHighlight') }}</span
           >
         </div>
         <div class="py-2 md:py-4"></div>
         <div class="text-center text-md" data-aos="fade-up">
-          Discover our new popular furniture pieces, designed with quality and style in mind.
+          {{ $t('home.newProductsDesc') }}
         </div>
         <div class="py-4 md:py-8" data-aos="fade-up">
           <ProductGrid />
@@ -180,12 +174,11 @@
       <div>
         <div class="py-4"></div>
         <div class="text-center font-bold text-3xl md:text-4xl" data-aos="fade-up">
-          Testimonials
+          {{ $t('home.testimonialsTitle') }}
         </div>
         <div class="py-2 md:py-4"></div>
         <div class="text-center text-md" data-aos="fade-up">
-          Hear from businesses and individuals who have transformed their spaces with our
-          furniture.
+          {{ $t('home.testimonialsDesc') }}
         </div>
         <div class="py-4 md:py-8" data-aos="fade-up">
           <Testimoni />
@@ -196,11 +189,11 @@
        <div>
         <div class="py-4"></div>
         <div class="text-center font-bold text-3xl md:text-4xl" data-aos="fade-up">
-          Latest Insights
+          {{ $t('home.blogTitle') }}
         </div>
         <div class="py-2 md:py-4"></div>
         <div class="text-center text-md" data-aos="fade-up">
-          Discover ideas, trends, and tips to elevate your living and working spaces.
+          {{ $t('home.blogDesc') }}
         </div>
         <div class="py-4 md:py-8" data-aos="fade-up">
           <BlogHome />
@@ -213,40 +206,42 @@
           class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-2 md:gap-4 lg:gap-6 justify-items-center content-center"
           data-aos="fade-up"
         >
-          <div class="">
+          <div class="w-full h-full">
             <img
               src="https://res.cloudinary.com/dwn4gzaqp/image/upload/v1752987426/Newsletters_1_zmhue8.webp"
-              alt=""
-              srcset=""
+              alt="Sabilajati newsletter"
+              loading="lazy"
+              class="w-full h-full object-cover max-h-72 md:max-h-full"
             />
           </div>
-          <div class="px-4 md:px-6 lg:px-8 py-4 md:py-6 lg:py-8">
-            <div class="text-2xl md:text-3xl lg:text-4xl font-bold">Join our newsletter</div>
-            <div class="py-2 text-base">
-              get weekly access to our best deals, tips and tricks
+          <div class="px-6 md:px-8 lg:px-10 py-6 md:py-8 flex flex-col justify-center w-full">
+            <div class="text-2xl md:text-3xl lg:text-4xl font-bold">{{ $t('home.newsletterTitle') }}</div>
+            <div class="py-2 text-base text-gray-600">
+              {{ $t('home.newsletterDesc') }}
             </div>
-            <div class="inline-flex space-x-2">
-              <div>
+            <form @submit.prevent="submitEmail" class="flex flex-col sm:flex-row gap-3 mt-3 w-full">
+              <div class="flex-1">
+                <label for="newsletter-email" class="sr-only">{{ $t('home.newsletterPlaceholder') }}</label>
                 <input
+                  id="newsletter-email"
                   type="email"
                   v-model="email"
-                  class="rounded-2xl px-4 py-2 bg-gray-200 focus:outline-black placeholder-black/40 border border-black"
-                  placeholder="Your email address..."
+                  class="w-full rounded-2xl px-4 py-2.5 bg-gray-100 focus:outline-black placeholder-black/40 border border-black"
+                  :placeholder="$t('home.newsletterPlaceholder')"
                 />
                 <p v-if="error" class="text-red-600 text-sm mt-2 font-bold">{{ error }}</p>
               </div>
-              <div class="py-2"></div>
               <div>
                 <button
-                  @click="submitEmail"
-                  :disabled="!email"
-                  class="bg-amber-600 px-3 py-2 rounded-2xl disabled:opacity-50 disabled:cursor-not-allowed"
+                  type="submit"
+                  :disabled="!email || loading"
+                  class="w-full sm:w-auto bg-amber-700 hover:bg-amber-800 text-white font-semibold px-5 py-2.5 rounded-2xl transition disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {{ loading ? 'Mengirim...' : 'Subscribe' }}
+                  {{ loading ? $t('home.subscribing') : $t('home.subscribe') }}
                 </button>
-                <p v-if="message" :class="messageClass" class="text-sm mt-2">{{ message }}</p>
               </div>
-            </div>
+            </form>
+            <p v-if="message" :class="messageClass" class="text-sm mt-2">{{ message }}</p>
           </div>
         </div>
       </div>
@@ -260,6 +255,7 @@
 
 <script setup>
 import { ref } from "vue";
+const { t } = useI18n();
 const email = ref("");
 const error = ref("");
 const loading = ref(false);
@@ -277,28 +273,23 @@ const submitEmail = async () => {
   messageClass.value = "";
 
   if (!isValidEmail(email.value)) {
-    error.value = "Email tidak valid";
+    error.value = t("home.invalidEmail");
     return;
   }
 
   loading.value = true;
 
   try {
-    const { data, error: apiError } = await useFetch("https://api.sabilajati.com/newsletter", {
+    await $fetch("https://api.sabilajati.com/newsletter", {
       method: "POST",
       body: { email: email.value },
     });
 
-    if (apiError.value) {
-      message.value = "Terjadi kesalahan. Coba lagi nanti.";
-      messageClass.value = "text-red-600 font-bold";
-    } else {
-      message.value = "Berhasil berlangganan !";
-      messageClass.value = "text-green-600 font-bold";
-      email.value = "";
-    }
+    message.value = t("home.subscribeSuccess");
+    messageClass.value = "text-green-600 font-bold";
+    email.value = "";
   } catch (err) {
-    message.value = "Terjadi kesalahan tak terduga.";
+    message.value = t("home.subscribeError");
     messageClass.value = "text-red-600 font-bold";
   } finally {
     loading.value = false;
@@ -345,7 +336,7 @@ useHead({
     // ORGANIZATION SCHEMA
     {
       type: "application/ld+json",
-      children: JSON.stringify({
+      innerHTML: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "Sabilajati Mebel Jepara",
@@ -381,7 +372,7 @@ useHead({
     // HOMEPAGE SCHEMA
     {
       type: "application/ld+json",
-      children: JSON.stringify({
+      innerHTML: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "Sabilajati Mebel Jepara",
@@ -392,7 +383,7 @@ useHead({
     // BREADCRUMB
     {
       type: "application/ld+json",
-      children: JSON.stringify({
+      innerHTML: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [

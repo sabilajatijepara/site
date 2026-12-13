@@ -12,6 +12,7 @@
       >
         <button
           class="w-full flex justify-between items-center p-5 text-left font-semibold"
+          :aria-expanded="active === index"
           @click="toggle(index)"
         >
           <span>{{ rt(item.q) }}</span>

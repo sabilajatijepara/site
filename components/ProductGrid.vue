@@ -27,17 +27,17 @@
 
       <!-- Text and link on hover -->
       <div
-        class="absolute bottom-4 left-4 text-white duration-300 p-2 md:px-4 md:py-4 w-full"
+        class="absolute bottom-4 inset-x-4 text-white duration-300 p-2 md:px-4 md:py-4"
       >
         <h3 class="text-xl md:text-2xl font-semibold">{{ item.name }}</h3>
         <div class="py-1"></div>
-        <p class="text-sm truncate pr-4">{{ item.description }}</p>
+        <p class="text-sm truncate">{{ item.description }}</p>
         <div class="py-2"></div>
         <div class="flex w-full justify-between">
           <!--<div>Rp {{ item.price.toLocaleString('id-ID') }}</div>-->
           <div class="">
             <NuxtLinkLocale :to="`/products/${item.link}`" class="text-sm px-3 py-2 rounded-full bg-white text-black hover:bg-gray-200 transition delay-150">
-              View Product
+              {{ $t('home.viewProduct') }}
             </NuxtLinkLocale>
           </div>
         </div>
@@ -51,7 +51,7 @@
         to="/products"
         class="relative overflow-hidden px-6 py-3 rounded-3xl border border-blue-600 text-blue-600 font-medium transition-all duration-300 group inline-block"
       >
-        <span class="relative z-10 group-hover:text-white">View All Products</span>
+        <span class="relative z-10 group-hover:text-white">{{ $t('home.viewAllProducts') }}</span>
     
         <!-- Efek air mengisi -->
         <span
@@ -64,7 +64,8 @@
 <script setup>
 const { data: response, pending, error } = await useFetch('https://api.sabilajati.com/products')
 
-const { t, locale } = useI18n()
+const { locale } = useI18n()
+const { toWebP } = useCloudinary()
 
 // Transformasi data agar sesuai dengan struktur yang template kamu harapkan
 const products = computed(() =>
@@ -76,20 +77,4 @@ const products = computed(() =>
     price: item.price
   }))
 )
-
-function toWebP(url, width = null, height = null) {
-  if (!url) return ''
-  
-  let newUrl = url.replace('/upload/', '/upload/f_webp/')
-  
-  if (width || height) {
-    let sizeStr = []
-    if (width) sizeStr.push(`w_${width}`)
-    if (height) sizeStr.push(`h_${height}`)
-    sizeStr.push('c_fill')
-    newUrl = newUrl.replace('/upload/', `/upload/${sizeStr.join(',')}/`)
-  }
-
-  return newUrl
-}
 </script>

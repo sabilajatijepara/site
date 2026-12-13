@@ -33,9 +33,9 @@
         <div class="py-1"></div>
         <p class="text-sm">{{ item.description }}</p>
         <div class="py-2"></div>
-        <NuxtLink :to="item.link" class="text-sm px-3 py-2 rounded-full bg-white text-black">
-          View collections
-        </NuxtLink>
+        <NuxtLinkLocale :to="item.link" class="inline-block text-sm font-medium px-4 py-2 rounded-full bg-white text-black hover:bg-gray-100 transition">
+          {{ $t('home.viewCollections') }}
+        </NuxtLinkLocale>
       </div>
     </div>
   </div>

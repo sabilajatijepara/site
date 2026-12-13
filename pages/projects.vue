@@ -53,7 +53,8 @@
 
         <!-- Close button -->
         <button
-          class="absolute top-4 right-4 bg-white/20 hover:bg-white/40 text-white rounded-full p-2"
+          aria-label="Close lightbox"
+          class="absolute top-4 right-4 bg-white/20 hover:bg-white/40 text-white rounded-full w-10 h-10 flex items-center justify-center"
           @click="closeLightbox"
         >
           ✕
@@ -61,7 +62,8 @@
 
         <!-- Prev button -->
         <button
-          class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white rounded-full p-3"
+          aria-label="Previous image"
+          class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white rounded-full w-10 h-10 flex items-center justify-center"
           @click.stop="prevImage"
         >
           ‹
@@ -69,7 +71,8 @@
 
         <!-- Next button -->
         <button
-          class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white rounded-full p-3"
+          aria-label="Next image"
+          class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white rounded-full w-10 h-10 flex items-center justify-center"
           @click.stop="nextImage"
         >
           ›
@@ -97,15 +100,16 @@ const closeLightbox = () => {
 };
 
 const nextImage = () => {
-  if (lightboxIndex.value !== null) {
-    lightboxIndex.value = (lightboxIndex.value + 1) % projects.length;
+  const total = projects.value?.length || 0;
+  if (lightboxIndex.value !== null && total > 0) {
+    lightboxIndex.value = (lightboxIndex.value + 1) % total;
   }
 };
 
 const prevImage = () => {
-  if (lightboxIndex.value !== null) {
-    lightboxIndex.value =
-      (lightboxIndex.value - 1 + projects.length) % projects.length;
+  const total = projects.value?.length || 0;
+  if (lightboxIndex.value !== null && total > 0) {
+    lightboxIndex.value = (lightboxIndex.value - 1 + total) % total;
   }
 };
 
@@ -152,7 +156,7 @@ useHead({
       content:
         "https://res.cloudinary.com/doninmxbl/image/upload/kquaxae4iakjge8rlve6.png",
     },
-    { property: "og:url", content: "https://sabilajati.co.id/projects" },
+    { property: "og:url", content: "https://sabilajati.com/projects" },
     { name: "twitter:card", content: "summary_large_image" },
   ],
   link: [
@@ -165,7 +169,7 @@ useHead({
     // ORGANIZATION SCHEMA
     {
       type: "application/ld+json",
-      children: JSON.stringify({
+      innerHTML: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "Sabilajati Mebel Jepara",
@@ -201,7 +205,7 @@ useHead({
     // WEBPAGE SCHEMA
     {
       type: "application/ld+json",
-      children: JSON.stringify({
+      innerHTML: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "Projects - Sabilajati Mebel Jepara",
@@ -223,7 +227,7 @@ useHead({
     // BREADCRUMB SCHEMA
     {
       type: "application/ld+json",
-      children: JSON.stringify({
+      innerHTML: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [

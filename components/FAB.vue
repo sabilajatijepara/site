@@ -4,30 +4,31 @@
     <transition name="fade">
       <div
         v-if="showContact"
-        class="mb-2 p-4 bg-white rounded-xl shadow-xl flex flex-col items-start space-y-3 w-48 lg:w-96 border border-white/20 bg-white/30 backdrop-blur-md backdrop-saturate-150"
+        class="mb-2 p-4 rounded-xl shadow-xl flex flex-col items-start space-y-3 w-52 lg:w-80 border border-gray-200 bg-white/95 backdrop-blur-md"
       >
-        <div class="font-bold text-lg">
+        <div class="font-bold text-lg text-gray-900">
           Contact Us
         </div>
-        <hr class="h-px my-4 bg-gray-100 border-0" />
-        <div class="hover:text-white transition hover:bg-blue-600 w-full px-2 py-1 rounded-2xl">
-          <NuxtLink
+        <hr class="h-px w-full bg-gray-200 border-0" />
+        <div class="hover:text-white transition hover:bg-blue-600 w-full px-3 py-2 rounded-2xl">
+          <a
             href="mailto:admin@sabilajati.com"
             class="flex items-center space-x-2"
           >
             <Icon name="heroicons:envelope" size="20" />
             <span>Email</span>
-          </NuxtLink>
+          </a>
         </div>
-        <div class="hover:text-white hover:bg-green-500 transition px-2 py-1 rounded-2xl w-full">
-          <NuxtLink
+        <div class="hover:text-white hover:bg-green-600 transition px-3 py-2 rounded-2xl w-full">
+          <a
             href="https://wa.me/6285225208256"
             target="_blank"
+            rel="noopener noreferrer"
             class="flex items-center space-x-2"
           >
             <Icon name="mdi:whatsapp" size="20" />
             <span>WhatsApp</span>
-          </NuxtLink>
+          </a>
         </div>
       </div>
     </transition>
@@ -35,8 +36,9 @@
     <!-- FAB Button -->
     <button
       @click="toggleContact"
-      class="w-14 h-14 md:h-20 md:w-20 text-blue-600 text-2xl md:text-4xl rounded-full shadow-md flex items-center justify-center transition duration-300 border border-white/20 bg-white/30 backdrop-blur-md backdrop-saturate-150"
+      class="w-14 h-14 md:h-16 md:w-16 text-blue-600 text-2xl md:text-3xl rounded-full shadow-lg flex items-center justify-center transition duration-300 border border-gray-200 bg-white/90 hover:bg-white backdrop-blur-md"
       aria-label="Hubungi Kami"
+      :aria-expanded="showContact"
     >
       <Icon name="heroicons:chat-bubble-left-right"/>
     </button>

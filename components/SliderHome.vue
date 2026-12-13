@@ -6,14 +6,14 @@
       autoplay-delay="5000"
       pagination="true"
       effect="fade"
-      class="w-full h-96 md:h-[25vh] lg:h-[60vh]"
+      class="w-full h-80 md:h-[420px] lg:h-[520px]"
     >
       <swiper-slide v-for="(slide, index) in slides" :key="index" class="">
         <div
-          class="w-full h-full bg-cover bg-center relative rounded-3xl"
+          class="w-full h-full bg-cover bg-center relative rounded-3xl overflow-hidden"
           :style="{ backgroundImage: `url(${slide.image})` }"
         >
-          <div class="absolute inset-0 bg-black/30 flex items-center rounded-3xl">
+          <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent flex items-center rounded-3xl">
             <div class="text-white px-8 md:px-20 container mx-auto">
               <h2 class="text-4xl md:text-6xl font-bold mb-4">{{ $t(slide.title) }}</h2>
               <p class="mb-6 text-lg">{{ $t(slide.description) }}</p>

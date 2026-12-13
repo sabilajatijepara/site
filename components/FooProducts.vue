@@ -1,33 +1,36 @@
 <template>
-  <footer class="">
-    <div class="text-center font-bold text-7xl md:text-9xl">
+  <footer class="overflow-hidden">
+    <div class="text-center font-bold text-5xl sm:text-7xl md:text-9xl select-none tracking-tight">
       SABILAJATI
     </div>
-    <div class="backdrop-blur-md rounded-t-2xl md:rounded-t-3xl -mt-6 md:-mt-12 bg-gray-200/40">
+    <div class="backdrop-blur-md rounded-t-2xl md:rounded-t-3xl -mt-3 sm:-mt-6 md:-mt-12 bg-gray-200/60">
       <!-- Top -->
-      <div class="grid grid-cols-1 md:grid-cols-2 px-6 md:px-16 md:py-12 py-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 px-6 md:px-16 md:py-12 py-6 gap-6">
         <div class="">
           <div class="font-bold text-2xl">
             Sabilajati Jepara
           </div>
           <div class="py-2"></div>
-          <div class="text-sm">
+          <div class="text-sm text-gray-700">
             We are manufacturers of school tables and chairs, cafe tables and chairs, as well as gazebos and bungalows.
           </div>
-          <div class="py-2">
-            <NuxtLink to="/about" class="font-bold text-sm hover:underline hover:duration-300 transition border border-black px-3 py-2 rounded-full">More About us.</NuxtLink>
+          <div class="pt-4">
+            <NuxtLinkLocale to="/about" class="inline-block font-bold text-sm hover:bg-black hover:text-white transition duration-300 border border-black px-4 py-2 rounded-full">More About us.</NuxtLinkLocale>
           </div>
         </div>
         <div class="flex flex-col">
-          <div class="flex py-4 space-x-8">
+          <div class="flex flex-wrap py-2 gap-6">
             <div>
-              <NuxtLink to="/" class="font-bold text-xl">Home.</NuxtLink>
+              <NuxtLinkLocale to="/" class="font-bold text-xl hover:underline">Home.</NuxtLinkLocale>
             </div>
             <div>
-              <NuxtLink to="/about" class="font-bold text-xl">About.</NuxtLink>
+              <NuxtLinkLocale to="/about" class="font-bold text-xl hover:underline">About.</NuxtLinkLocale>
             </div>
             <div>
-              <NuxtLink to="/projects" class="font-bold text-xl">Projects.</NuxtLink>
+              <NuxtLinkLocale to="/projects" class="font-bold text-xl hover:underline">Projects.</NuxtLinkLocale>
+            </div>
+            <div>
+              <NuxtLinkLocale to="/contacts" class="font-bold text-xl hover:underline">Contact.</NuxtLinkLocale>
             </div>
           </div>
           <div class="py-6"></div>
