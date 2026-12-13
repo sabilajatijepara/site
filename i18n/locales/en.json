@@ -269,5 +269,28 @@
     "faqDesc": "Check our FAQ for production times, custom orders, shipping, and warranty details.",
     "mapTitle": "Sabilajati Workshop",
     "openMaps": "Open in Google Maps"
+  },
+  "seo": {
+    "home": {
+      "title": "Sabilajati Mebel Jepara",
+      "description": "Manufacturer of school desks and chairs, cafe tables and chairs, gazebos, and custom wooden furniture from Jepara.",
+      "ogDescription": "We manufacture school desks and chairs, cafe tables and chairs, gazebos, and custom furniture for your space."
+    },
+    "about": {
+      "title": "About Us - Sabilajati Mebel Jepara",
+      "description": "Learn more about CV Sabilajati Mebel Jepara — trusted manufacturer of school furniture, cafe tables, and custom gazebos from Jepara."
+    },
+    "howWeWork": {
+      "title": "How We Work - Sabilajati Mebel Jepara",
+      "description": "Discover how Sabilajati Mebel Jepara designs and produces custom furniture with craftsmanship, precision, and sustainable wood."
+    },
+    "projects": {
+      "title": "Projects - Sabilajati Mebel Jepara",
+      "description": "Explore the premium projects crafted by Sabilajati Mebel Jepara, from school desks to cafe tables and custom gazebos."
+    },
+    "contacts": {
+      "title": "Contacts - Sabilajati Mebel Jepara",
+      "description": "Get in touch with Sabilajati Mebel Jepara, manufacturer of school desks, cafe tables, gazebos, and custom furniture."
+    }
   }
 }

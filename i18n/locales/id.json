@@ -269,5 +269,28 @@
     "faqDesc": "Cek halaman FAQ untuk info waktu produksi, pesanan custom, pengiriman, dan klaim garansi.",
     "mapTitle": "Workshop Sabilajati",
     "openMaps": "Buka di Google Maps"
+  },
+  "seo": {
+    "home": {
+      "title": "Sabilajati Mebel Jepara - Produsen Furnitur Kayu",
+      "description": "Produsen meja kursi sekolah, meja kursi kafe, gazebo, bungalow, dan furnitur kayu custom langsung dari Jepara.",
+      "ogDescription": "Kami memproduksi meja kursi sekolah, furnitur kafe, gazebo, dan mebel custom berkualitas dari Jepara."
+    },
+    "about": {
+      "title": "Tentang Kami - Sabilajati Mebel Jepara",
+      "description": "Kenali lebih dekat CV Sabilajati Mebel Jepara — produsen furnitur sekolah, furnitur kafe, dan gazebo custom terpercaya dari Jepara."
+    },
+    "howWeWork": {
+      "title": "Cara Kerja - Sabilajati Mebel Jepara",
+      "description": "Lihat proses pengerjaan furnitur kayu Sabilajati Mebel Jepara, mulai dari pemilihan kayu di hutan hingga finishing siap kirim."
+    },
+    "projects": {
+      "title": "Proyek Kami - Sabilajati Mebel Jepara",
+      "description": "Jelajahi portofolio proyek furnitur Sabilajati Mebel Jepara, mulai dari meja sekolah, kursi kafe, hingga gazebo custom."
+    },
+    "contacts": {
+      "title": "Kontak Kami - Sabilajati Mebel Jepara",
+      "description": "Hubungi Sabilajati Mebel Jepara untuk konsultasi furnitur custom, permintaan penawaran, atau kunjungan ke workshop di Jepara."
+    }
   }
 }

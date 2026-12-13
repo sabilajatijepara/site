@@ -1,88 +1,109 @@
 <template>
-  <footer class="px-3 md:px-8">
-    <div class="backdrop-blur-md rounded-t-3xl md:rounded-t-3xl bg-amber-700">
-      <!-- Top -->
-      <div class="grid grid-cols-1 md:grid-cols-2 px-6 md:px-16 md:py-12 py-6 gap-4 md:gap-8">
-        <div class="text-white">
-          <div class="">
-            <img src="https://res.cloudinary.com/dwn4gzaqp/image/upload/v1759737993/Logo_White_1_dbjdtr.webp" class="w-20 h-20" width="480" height="480" alt="Logo Sabilajati"/>
+  <footer class="px-3 md:px-6 pt-4">
+    <div class="max-w-7xl mx-auto bg-stone-900 text-stone-300 rounded-t-3xl">
+      <div class="px-6 md:px-12 py-8 md:py-10 space-y-6 md:space-y-0 md:flex md:items-start md:justify-between md:gap-10">
+        <!-- Brand & Social -->
+        <div class="space-y-3 md:max-w-xs">
+          <div class="flex items-center justify-between md:block md:space-y-3">
+            <NuxtLinkLocale to="/" class="inline-block hover:opacity-90 transition">
+              <img
+                src="https://res.cloudinary.com/dwn4gzaqp/image/upload/v1759737993/Logo_White_1_dbjdtr.webp"
+                class="w-12 h-12 md:w-14 md:h-14 object-contain"
+                width="56"
+                height="56"
+                alt="Logo Sabilajati"
+              />
+            </NuxtLinkLocale>
+            <div class="flex items-center gap-4 text-stone-300">
+              <a
+                href="https://www.facebook.com/sabilajatimebeljepara"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook Sabilajati"
+                class="hover:text-amber-400 transition"
+              >
+                <Icon name="tabler:brand-facebook" class="w-5 h-5" />
+              </a>
+              <a
+                href="https://wa.me/6285225208256"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp Sabilajati"
+                class="hover:text-amber-400 transition"
+              >
+                <Icon name="tabler:brand-whatsapp" class="w-5 h-5" />
+              </a>
+              <a
+                href="https://www.instagram.com/sabilajati_jepara"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram Sabilajati"
+                class="hover:text-amber-400 transition"
+              >
+                <Icon name="tabler:brand-instagram" class="w-5 h-5" />
+              </a>
+            </div>
           </div>
-          <div class="py-2"></div>
-          <div class="text-sm">
+          <p class="text-sm text-stone-400 leading-relaxed">
             {{ $t('AboutFoo') }}
-          </div>
-          <div class="py-4 text-2xl space-x-4 flex items-center">
-            <a
-              href="https://www.facebook.com/sabilajatimebeljepara"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook Sabilajati"
-              class="hover:opacity-80 transition"
-            >
-              <Icon name="tabler:brand-facebook"/>
-            </a>
-            <a
-              href="https://wa.me/6285225208256"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp Sabilajati"
-              class="hover:opacity-80 transition"
-            >
-              <Icon name="tabler:brand-whatsapp"/>
-            </a>
-            <a
-              href="https://www.instagram.com/sabilajati_jepara"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram Sabilajati"
-              class="hover:opacity-80 transition"
-            >
-              <Icon name="tabler:brand-instagram"/>
-            </a>
-          </div>
+          </p>
         </div>
-        <div class="flex flex-col">
-          <div class="text-sm text-white -mb-2">{{ $t('footer.quickLinks') }}</div>
-          <div class="grid grid-cols-3 md:grid-cols-4 py-4 gap-4 text-white">
-            <div>
-              <NuxtLinkLocale to="/" class="font-bold text-xl hover:underline">{{ $t('Home') }}.</NuxtLinkLocale>
+
+        <!-- Links & Contact -->
+        <div class="space-y-5 md:text-right">
+          <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-5 gap-y-2.5 md:justify-end text-sm font-medium text-stone-200">
+            <NuxtLinkLocale to="/" class="hover:text-amber-400 transition">
+              {{ $t('Home') }}
+            </NuxtLinkLocale>
+            <NuxtLinkLocale to="/about" class="hover:text-amber-400 transition">
+              {{ $t('About') }}
+            </NuxtLinkLocale>
+            <NuxtLinkLocale to="/products" class="hover:text-amber-400 transition">
+              {{ $t('products.allCategories') }}
+            </NuxtLinkLocale>
+            <NuxtLinkLocale to="/projects" class="hover:text-amber-400 transition">
+              {{ $t('Projects') }}
+            </NuxtLinkLocale>
+            <a
+              href="https://blog.sabilajati.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-amber-400 transition"
+            >
+              Blog
+            </a>
+            <NuxtLinkLocale to="/faq" class="hover:text-amber-400 transition">
+              FAQ
+            </NuxtLinkLocale>
+            <NuxtLinkLocale to="/contacts" class="hover:text-amber-400 transition">
+              {{ $t('Contact') }}
+            </NuxtLinkLocale>
+          </nav>
+
+          <div class="space-y-1.5 text-sm text-stone-400">
+            <div class="flex flex-wrap gap-x-4 gap-y-1 md:justify-end">
+              <a href="tel:+6285225208256" class="hover:text-white transition">
+                (+62) 852-2520-8256
+              </a>
+              <a href="mailto:admin@sabilajati.com" class="hover:text-white transition">
+                admin@sabilajati.com
+              </a>
             </div>
-            <div>
-              <NuxtLinkLocale to="/about" class="font-bold text-xl hover:underline">{{ $t('About') }}.</NuxtLinkLocale>
-            </div>
-            <div>
-              <NuxtLinkLocale to="/products" class="font-bold text-xl hover:underline">Products.</NuxtLinkLocale>
-            </div>
-            <div>
-              <NuxtLinkLocale to="/projects" class="font-bold text-xl hover:underline">{{ $t('Projects') }}.</NuxtLinkLocale>
-            </div>
-            <div>
-              <a href="https://blog.sabilajati.com" target="_blank" rel="noopener noreferrer" class="font-bold text-xl hover:underline">Blog.</a>
-            </div>
-            <div>
-              <NuxtLinkLocale to="/contacts" class="font-bold text-xl hover:underline">{{ $t('Contact') }}.</NuxtLinkLocale>
-            </div>
-          </div>
-          <div class="py-6"></div>
-          <div class="flex flex-col text-white">
-            <div class="font-bold text-xl">{{ $t('footer.contactUs') }}</div>
-            <div class="py-3">
-              <div class="space-x-1.5">
-                <Icon name="material-symbols:call-outline"/> <span>(+62) 85225208256</span>
-              </div>
-              <div class="space-x-1.5 items-center">
-                <Icon name="material-symbols:mail-outline"/> <span>admin@sabilajati.com</span>
-              </div>
-              <div class="space-x-1.5">
-                <Icon name="material-symbols:location-on-outline"/> <span>Jl. Jepara - Bangsri KM. 7, Dusun 3, Suwawal, Kec. Mlonggo, Kabupaten Jepara, Jawa Tengah 59452 (Samping Alfamart)</span>
-              </div>
-            </div>
+            <p class="text-xs text-stone-500">
+              Jl. Jepara - Bangsri KM. 7, Suwawal, Mlonggo, Jepara 59452
+            </p>
           </div>
         </div>
       </div>
-      <div class="px-6 md:px-16 md:py-12 py-6 text-white flex justify-between">
-        <div>© 2025 — All Right Reserved.</div>
+
+      <div class="px-6 md:px-12 py-4 border-t border-white/10 text-xs text-stone-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+        <p>© {{ currentYear }} CV Sabilajati Mebel Jepara.</p>
+        <p>Jepara, Indonesia</p>
       </div>
     </div>
   </footer>
 </template>
+
+<script setup lang="ts">
+const currentYear = new Date().getFullYear()
+</script>

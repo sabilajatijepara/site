@@ -1,40 +1,80 @@
 import { defineSitemapEventHandler } from '#imports'
 
+const CATEGORY_SLUGS = [
+  'home-living',
+  'cafe-resto',
+  'structures',
+  'institutions',
+  'meja',
+  'kursi',
+]
+
 export default defineSitemapEventHandler(async () => {
-  const res = await $fetch('https://api.sabilajati.com/products')
-  const products = res?.data || []
+  const categoryUrls = CATEGORY_SLUGS.flatMap((slug) => [
+    {
+      loc: `/categories/${slug}`,
+      _sitemap: 'en-US',
+      changefreq: 'weekly',
+      priority: 0.8,
+      alternatives: [
+        { hreflang: 'id-ID', href: `https://sabilajati.com/id/categories/${slug}` },
+        { hreflang: 'x-default', href: `https://sabilajati.com/categories/${slug}` },
+      ],
+    },
+    {
+      loc: `/id/categories/${slug}`,
+      _sitemap: 'id-ID',
+      changefreq: 'weekly',
+      priority: 0.8,
+      alternatives: [
+        { hreflang: 'en-US', href: `https://sabilajati.com/categories/${slug}` },
+        { hreflang: 'x-default', href: `https://sabilajati.com/categories/${slug}` },
+      ],
+    },
+  ])
 
-  return products.flatMap((product: any) => {
-    const lastmod = product.createdAt?._seconds
-      ? new Date(product.createdAt._seconds * 1000).toISOString()
-      : undefined
+  let productUrls: any[] = []
+  try {
+    const res: any = await $fetch('https://api.sabilajati.com/products', { timeout: 10000 })
+    const products = res?.data || []
 
-    return [
-      // English (DEFAULT, TANPA PREFIX)
-      {
-        loc: `/products/${product.slug_en}`,
-        lastmod,
-        _sitemap: 'en-US',
-        alternatives: [
-          {
-            hreflang: 'id-ID',
-            href: `https://sabilajati.com/id/products/${product.slug}`
-          }
-        ]
-      },
+    productUrls = products.flatMap((product: any) => {
+      const enSlug = product.slug_en || product.slug
+      const idSlug = product.slug
+      if (!enSlug || !idSlug) return []
 
-      // 🇮🇩 Indonesia (PAKAI /id)
-      {
-        loc: `/id/products/${product.slug}`,
-        lastmod,
-        _sitemap: 'id-ID',
-        alternatives: [
-          {
-            hreflang: 'en-US',
-            href: `https://sabilajati.com/products/${product.slug_en}`
-          }
-        ]
-      }
-    ]
-  })
+      const lastmod = product.createdAt?._seconds
+        ? new Date(product.createdAt._seconds * 1000).toISOString()
+        : undefined
+
+      return [
+        {
+          loc: `/products/${enSlug}`,
+          lastmod,
+          _sitemap: 'en-US',
+          changefreq: 'weekly',
+          priority: 0.7,
+          alternatives: [
+            { hreflang: 'id-ID', href: `https://sabilajati.com/id/products/${idSlug}` },
+            { hreflang: 'x-default', href: `https://sabilajati.com/products/${enSlug}` },
+          ],
+        },
+        {
+          loc: `/id/products/${idSlug}`,
+          lastmod,
+          _sitemap: 'id-ID',
+          changefreq: 'weekly',
+          priority: 0.7,
+          alternatives: [
+            { hreflang: 'en-US', href: `https://sabilajati.com/products/${enSlug}` },
+            { hreflang: 'x-default', href: `https://sabilajati.com/products/${enSlug}` },
+          ],
+        },
+      ]
+    })
+  } catch (err) {
+    console.error('[sitemap] Failed to fetch products:', err)
+  }
+
+  return [...categoryUrls, ...productUrls]
 })

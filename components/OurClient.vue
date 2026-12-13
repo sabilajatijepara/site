@@ -1,7 +1,7 @@
 <template>
-  <section class="py-12 bg-white">
+  <section class="py-12">
     <div class="max-w-6xl mx-auto px-4">
-      <h2 class="text-center font-bold text-3xl md:text-4xl mb-8">
+      <h2 class="text-center font-bold text-3xl md:text-4xl tracking-tight text-stone-900 mb-8">
         {{ $t('home.ourClients') }}
       </h2>
       <div class="relative w-full">
@@ -33,20 +33,20 @@
                 :alt="client.name"
                 loading="lazy"
                 @error="failedLogos[client.name] = true"
-                class="h-full object-contain max-h-20 max-w-full grayscale hover:grayscale-0 transition duration-300"
+                class="h-full object-contain max-h-20 max-w-full grayscale hover:grayscale-0 mix-blend-multiply transition duration-300"
                 />
                 <!-- Jika tidak ada logo atau gagal dimuat, tampilkan teks -->
                 <span
                 v-else
-                class="text-lg font-semibold text-gray-700 hover:text-blue-600 transition text-center px-2"
+                class="text-lg font-semibold text-stone-700 hover:text-amber-800 transition text-center px-2"
                 >
                 {{ client.name }}
                 </span>
             </div>
             </SwiperSlide>
         </Swiper>
-        <div class="absolute top-0 left-0 w-16 h-full bg-gradient-to-r from-white to-transparent pointer-events-none z-10"></div>
-        <div class="absolute top-0 right-0 w-16 h-full bg-gradient-to-l from-white to-transparent pointer-events-none z-10"></div>
+        <div class="absolute top-0 left-0 w-16 h-full bg-gradient-to-r from-[#FAF8F5] to-transparent pointer-events-none z-10"></div>
+        <div class="absolute top-0 right-0 w-16 h-full bg-gradient-to-l from-[#FAF8F5] to-transparent pointer-events-none z-10"></div>
       </div>
     </div>
   </section>

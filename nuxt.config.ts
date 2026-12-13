@@ -27,10 +27,13 @@ export default defineNuxtConfig({
   },
   
   robots: {
-        // Your robots.txt configuration
-        UserAgent: '*',
-        Disallow: "",
-      //Sitemap: 'https://yourwebsite.com/sitemap.xml' // Link to your sitemap
+    groups: [
+      {
+        userAgent: '*',
+        allow: '/',
+      },
+    ],
+    sitemap: ['https://sabilajati.com/sitemap_index.xml'],
   },
   
   tailwindcss: {
@@ -47,18 +50,20 @@ export default defineNuxtConfig({
   },
   
   i18n: {
+    baseUrl: 'https://sabilajati.com',
     locales: [
-      { code: 'en', name: 'English', iso: 'en-US', file: 'en.json' },
-      { code: 'id', name: 'Bahasa Indonesia', iso: 'id-ID', file: 'id.json' }
+      { code: 'en', name: 'English', language: 'en-US', file: 'en.json' },
+      { code: 'id', name: 'Bahasa Indonesia', language: 'id-ID', file: 'id.json' }
     ],
     defaultLocale: 'en',
     lazy: true,         // Memuat file bahasa secara dinamis
     strategy: 'prefix_except_default', // URL tanpa prefix untuk default locale
-    /*detectBrowserLanguage: {    // Opsi deteksi bahasa browser
+    detectBrowserLanguage: {
       useCookie: true,
-      // redirectOn: 'root', Mengarahkan ulang ke root berdasarkan bahasa
-      redirecton: false,
-    },*/
+      cookieKey: 'i18n_redirected',
+      redirectOn: 'root',
+      fallbackLocale: 'en',
+    },
   },
   
   sitemap: {
@@ -74,11 +79,7 @@ export default defineNuxtConfig({
     ],
 
     sources: [
-      [
-        '/api/__sitemap__/urls', {
-        timeout: 10000
-      }
-      ]
+      '/api/__sitemap__/urls',
     ],
   },
 })

@@ -284,122 +284,126 @@
   </div>
 </template>
 <script setup>
+const { t, locale } = useI18n();
+
 // SEO
-useHead({
-  title: "About Us - Sabilajati Mebel Jepara",
-  meta: [
-    {
-      name: "description",
-      content:
-        "We are a manufacturer of school desks and chairs, cafe tables and chairs, as well as gazebos.",
-    },
-    {
-      name: "keywords",
-      content:
-        "Mebel jepara, meubel jepara, kursi meja cafe, meja kursi sekolah, jasa pembuatan gazebo, jasa pembuatan bungalow, furniture custom",
-    },
-    { property: "og:type", content: "website" },
-    { property: "og:title", content: "About Us - Sabilajati Mebel Jepara" },
-    {
-      property: "og:description",
-      content:
-        "We are a manufacturer of school desks and chairs, cafe tables and chairs, as well as gazebos.",
-    },
-    {
-      property: "og:image",
-      content:
-        "https://res.cloudinary.com/doninmxbl/image/upload/kquaxae4iakjge8rlve6.png",
-    },
-    { property: "og:url", content: "https://sabilajati.co.id/about" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ],
-  link: [
-    {
-      rel: "canonical",
-      href: "https://sabilajati.co.id/about",
-    },
-  ],
-  script: [
-    // === ORGANIZATION SCHEMA ===
-    {
-      type: "application/ld+json",
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Sabilajati Mebel Jepara",
-        "url": "https://sabilajati.com",
-        "logo":
+useHead(() => {
+  const baseUrl = "https://sabilajati.com";
+  const enUrl = `${baseUrl}/about`;
+  const idUrl = `${baseUrl}/id/about`;
+  const currentUrl = locale.value === "id" ? idUrl : enUrl;
+
+  return {
+    title: t("seo.about.title"),
+    meta: [
+      {
+        name: "description",
+        content: t("seo.about.description"),
+      },
+      {
+        name: "keywords",
+        content:
+          "Mebel jepara, meubel jepara, kursi meja cafe, meja kursi sekolah, jasa pembuatan gazebo, jasa pembuatan bungalow, furniture custom",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:locale", content: locale.value === "id" ? "id_ID" : "en_US" },
+      { property: "og:title", content: t("seo.about.title") },
+      {
+        property: "og:description",
+        content: t("seo.about.description"),
+      },
+      {
+        property: "og:image",
+        content:
           "https://res.cloudinary.com/doninmxbl/image/upload/kquaxae4iakjge8rlve6.png",
-        "description":
-          "We are a manufacturer of school desks and chairs, cafe tables and chairs, as well as gazebos.",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Jl. Raya Jepara - Bangsri KM 7",
-          "addressLocality": "Jepara",
-          "addressRegion": "Jawa Tengah",
-          "postalCode": "59452",
-          "addressCountry": "ID",
-        },
-        "contactPoint": [
-          {
-            "@type": "ContactPoint",
-            "telephone": "+62 852-2520-8256",
-            "contactType": "customer service",
-            "availableLanguage": ["Indonesian", "English"],
-          },
-        ],
-        "sameAs": [
-          "https://www.facebook.com/sabilajatimebeljepara",
-          "https://www.instagram.com/sabilajati_jepara",
-          "https://wa.me/6285225208256",
-        ],
-      }),
-    },
-
-    // === WEBPAGE SCHEMA ===
-    {
-      type: "application/ld+json",
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "About Us - Sabilajati Mebel Jepara",
-        "description":
-          "Learn more about Sabilajati Mebel Jepara — trusted manufacturer of school furniture, cafe tables, and custom gazebos from Jepara.",
-        "url": "https://sabilajati.com/about",
-        "publisher": {
+      },
+      { property: "og:url", content: currentUrl },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    link: [
+      { rel: "canonical", href: currentUrl },
+      { rel: "alternate", hreflang: "en", href: enUrl },
+      { rel: "alternate", hreflang: "id", href: idUrl },
+      { rel: "alternate", hreflang: "x-default", href: enUrl },
+    ],
+    script: [
+      // === ORGANIZATION SCHEMA ===
+      {
+        type: "application/ld+json",
+        innerHTML: JSON.stringify({
+          "@context": "https://schema.org",
           "@type": "Organization",
-          "name": "Sabilajati Mebel Jepara",
-          "logo": {
-            "@type": "ImageObject",
-            "url":
-              "https://res.cloudinary.com/doninmxbl/image/upload/kquaxae4iakjge8rlve6.png",
+          name: "Sabilajati Mebel Jepara",
+          url: baseUrl,
+          logo:
+            "https://res.cloudinary.com/doninmxbl/image/upload/kquaxae4iakjge8rlve6.png",
+          description: t("seo.about.description"),
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Jl. Raya Jepara - Bangsri KM 7",
+            addressLocality: "Jepara",
+            addressRegion: "Jawa Tengah",
+            postalCode: "59452",
+            addressCountry: "ID",
           },
-        },
-      }),
-    },
-
-    // === BREADCRUMB SCHEMA ===
-    {
-      type: "application/ld+json",
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://sabilajati.com",
+          contactPoint: [
+            {
+              "@type": "ContactPoint",
+              telephone: "+62 852-2520-8256",
+              contactType: "customer service",
+              availableLanguage: ["Indonesian", "English"],
+            },
+          ],
+          sameAs: [
+            "https://www.facebook.com/sabilajatimebeljepara",
+            "https://www.instagram.com/sabilajati_jepara",
+            "https://wa.me/6285225208256",
+          ],
+        }),
+      },
+      // === WEBPAGE SCHEMA ===
+      {
+        type: "application/ld+json",
+        innerHTML: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: t("seo.about.title"),
+          description: t("seo.about.description"),
+          url: currentUrl,
+          publisher: {
+            "@type": "Organization",
+            name: "Sabilajati Mebel Jepara",
+            logo: {
+              "@type": "ImageObject",
+              url:
+                "https://res.cloudinary.com/doninmxbl/image/upload/kquaxae4iakjge8rlve6.png",
+            },
           },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "About Us",
-            "item": "https://sabilajati.com/about",
-          },
-        ],
-      }),
-    },
-  ],
+        }),
+      },
+      // === BREADCRUMB SCHEMA ===
+      {
+        type: "application/ld+json",
+        innerHTML: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: t("Home"),
+              item: locale.value === "id" ? `${baseUrl}/id` : baseUrl,
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: t("About"),
+              item: currentUrl,
+            },
+          ],
+        }),
+      },
+    ],
+  };
 });
 </script>

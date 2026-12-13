@@ -14,3 +14,13 @@
         </div>
     </div>
 </template>
+
+<script setup>
+useHead({
+  title: '404 - Page Not Found | Sabilajati Mebel Jepara',
+  meta: [
+    { name: 'robots', content: 'noindex, nofollow' },
+    { name: 'description', content: 'The requested page could not be found.' },
+  ],
+})
+</script>
