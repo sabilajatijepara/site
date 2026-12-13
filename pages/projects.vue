@@ -1,87 +1,137 @@
 <template>
-  <div>
+  <div class="min-h-screen bg-[#FAF8F5] text-stone-900 flex flex-col">
     <Nav />
-  </div>
-  <div class="py-4"></div>
-  <section class="relative bg-white py-16 px-6 md:px-12">
-    <div class="max-w-6xl mx-auto text-center mb-12">
-      <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Projects</h2>
-      <p class="text-gray-600 max-w-2xl mx-auto">
-        Here are some of our recent works in teak, mahogany, and coconut wood. 
-        Each project reflects our craftsmanship and dedication to timeless design.
-      </p>
-    </div>
-    <!-- Grid Portfolio -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div
-        v-for="(project, index) in projects"
-        :key="index"
-        class="relative group overflow-hidden rounded-xl shadow-md cursor-pointer"
-        @click="openLightbox(index)"
-      >
-        <img
-          :src="project.image"
-          :alt="project.title"
-          class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
-        />
+
+    <section class="flex-1 pt-24 md:pt-28 pb-16 px-6">
+      <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <div class="max-w-2xl mx-auto text-center mb-12">
+          <p class="text-xs font-semibold uppercase tracking-widest text-amber-800 mb-2">
+            {{ $t('projectsPage.badge') }}
+          </p>
+          <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-stone-900 mb-4">
+            {{ $t('projectsPage.title') }}
+          </h1>
+          <p class="text-sm md:text-base text-stone-600 leading-relaxed">
+            {{ $t('projectsPage.subtitle') }}
+          </p>
+        </div>
+
+        <!-- Grid Portfolio -->
         <div
-          class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
+          v-if="projects?.length"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          <p class="text-white text-lg font-semibold px-4">{{ project.title }}</p>
+          <button
+            v-for="(project, index) in projects"
+            :key="index"
+            type="button"
+            class="relative group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-700 focus:ring-offset-2 focus:ring-offset-[#FAF8F5]"
+            @click="openLightbox(index)"
+          >
+            <div class="aspect-[4/3] w-full overflow-hidden bg-stone-100">
+              <img
+                :src="project.image"
+                :alt="project.title"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-stone-950/85 via-stone-900/45 to-transparent px-5 pt-12 pb-4 flex items-end justify-between gap-3">
+              <p class="text-white text-base font-semibold leading-snug line-clamp-2">
+                {{ project.title }}
+              </p>
+              <span class="shrink-0 w-8 h-8 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                <Icon name="tabler:arrows-maximize" class="w-4 h-4" />
+              </span>
+            </div>
+          </button>
+        </div>
+
+        <div v-else class="text-center py-16 text-stone-500 text-sm">
+          {{ $t('projectsPage.empty') }}
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="mt-14 text-center space-y-4">
+          <p class="text-lg md:text-xl font-semibold text-stone-800">
+            {{ $t('projectsPage.andMore') }}
+          </p>
+          <NuxtLinkLocale
+            to="/contacts"
+            class="inline-flex items-center gap-2 bg-amber-800 hover:bg-amber-900 text-white font-semibold px-6 py-3 rounded-full shadow-sm transition"
+          >
+            <Icon name="tabler:message-circle" class="w-4 h-4" />
+            <span>{{ $t('projectsPage.ctaConsult') }}</span>
+          </NuxtLinkLocale>
         </div>
       </div>
-    </div>
-    <div class="py-4 text-2xl font-bold text-center">
-      And More...
-    </div>
 
-    <!-- Lightbox -->
-    <div
-      v-if="lightboxIndex !== null"
-      class="fixed inset-0 bg-black/80 flex items-center justify-center z-50"
-      @click.self="closeLightbox"
-    >
-      <div class="relative max-w-5xl w-full p-4 flex flex-col items-center">
-        <img
-          :src="projects[lightboxIndex].image"
-          :alt="projects[lightboxIndex].title"
-          class="w-full max-h-[80vh] object-contain rounded-lg shadow-lg"
-        />
-        <p class="text-white text-center mt-4 text-lg">
-          {{ projects[lightboxIndex].title }}
-        </p>
+      <!-- Liquid Glass Lightbox -->
+      <div
+        v-if="lightboxIndex !== null && projects?.[lightboxIndex]"
+        class="fixed inset-0 bg-stone-950/85 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+        role="dialog"
+        aria-modal="true"
+        @click.self="closeLightbox"
+      >
+        <div class="relative max-w-5xl w-full flex flex-col items-center">
+          <!-- Top Bar: Counter & Close -->
+          <div class="w-full flex items-center justify-between mb-4 px-1">
+            <span class="liquid-glass-dark text-white text-xs font-semibold px-3.5 py-1.5 rounded-full">
+              {{ lightboxIndex + 1 }} / {{ projects.length }}
+            </span>
+            <button
+              type="button"
+              :aria-label="$t('projectsPage.close')"
+              class="liquid-glass-dark text-white rounded-full w-10 h-10 flex items-center justify-center hover:bg-white/20 transition"
+              @click="closeLightbox"
+            >
+              <Icon name="tabler:x" class="w-5 h-5" />
+            </button>
+          </div>
 
-        <!-- Close button -->
-        <button
-          aria-label="Close lightbox"
-          class="absolute top-4 right-4 bg-white/20 hover:bg-white/40 text-white rounded-full w-10 h-10 flex items-center justify-center"
-          @click="closeLightbox"
-        >
-          ✕
-        </button>
+          <!-- Image Container -->
+          <div class="relative w-full flex items-center justify-center">
+            <img
+              :src="projects[lightboxIndex].image"
+              :alt="projects[lightboxIndex].title"
+              class="max-w-full max-h-[75vh] object-contain rounded-2xl shadow-2xl"
+            />
 
-        <!-- Prev button -->
-        <button
-          aria-label="Previous image"
-          class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white rounded-full w-10 h-10 flex items-center justify-center"
-          @click.stop="prevImage"
-        >
-          ‹
-        </button>
+            <!-- Prev button -->
+            <button
+              v-if="projects.length > 1"
+              type="button"
+              :aria-label="$t('projectsPage.prev')"
+              class="liquid-glass-dark absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 text-white rounded-full w-11 h-11 flex items-center justify-center hover:bg-white/20 transition"
+              @click.stop="prevImage"
+            >
+              <Icon name="tabler:chevron-left" class="w-6 h-6" />
+            </button>
 
-        <!-- Next button -->
-        <button
-          aria-label="Next image"
-          class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white rounded-full w-10 h-10 flex items-center justify-center"
-          @click.stop="nextImage"
-        >
-          ›
-        </button>
+            <!-- Next button -->
+            <button
+              v-if="projects.length > 1"
+              type="button"
+              :aria-label="$t('projectsPage.next')"
+              class="liquid-glass-dark absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 text-white rounded-full w-11 h-11 flex items-center justify-center hover:bg-white/20 transition"
+              @click.stop="nextImage"
+            >
+              <Icon name="tabler:chevron-right" class="w-6 h-6" />
+            </button>
+          </div>
+
+          <p class="text-white text-center mt-4 text-base md:text-lg font-medium max-w-2xl">
+            {{ projects[lightboxIndex].title }}
+          </p>
+        </div>
       </div>
-    </div>
-  </section>
-  <FAB />
-  <Footer />
+    </section>
+
+    <FAB />
+    <Footer />
+  </div>
 </template>
 
 <script setup>

@@ -1,24 +1,49 @@
 <template>
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 gap-y-12 mt-10">
-    <NuxtLinkLocale
-      v-for="(category, i) in categories"
-      :key="i"
-      :to="category.link"
-      class="relative rounded-xl px-3 pt-14 pb-4 flex flex-col items-center text-center hover:shadow-xl transition-all group"
-      :class="category.color"
-    >
-      <div class="absolute -top-10 w-24 h-24">
-        <img
-          :src="category.image"
-          :alt="category.name"
-          class="w-full h-full object-contain drop-shadow-lg transform group-hover:scale-105 transition-transform"
-        />
-      </div>
-      <h3 class="text-base sm:text-lg font-semibold text-gray-900">{{ category.name }}</h3>
-    </NuxtLinkLocale>
+  <div class="space-y-4">
+    <!-- Category Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+      <NuxtLinkLocale
+        v-for="(category, i) in categories"
+        :key="i"
+        :to="category.link"
+        class="group relative flex items-center gap-3 p-3 sm:p-4 rounded-2xl border transition-all duration-200 bg-white"
+        :class="isActive(category.link)
+          ? 'border-amber-700 ring-1 ring-amber-700 shadow-sm bg-amber-50/40'
+          : 'border-stone-200 hover:border-stone-300 hover:shadow-sm'"
+      >
+        <div
+          class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center shrink-0 overflow-hidden p-1"
+          :class="category.color"
+        >
+          <img
+            :src="category.image"
+            :alt="locale === 'id' ? category.name_id : category.name"
+            class="w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-300"
+          />
+        </div>
+        <div class="min-w-0">
+          <h3 class="text-sm sm:text-base font-semibold text-stone-900 truncate">
+            {{ locale === 'id' ? category.name_id : category.name }}
+          </h3>
+          <p class="text-xs text-stone-500 line-clamp-1 hidden sm:block">
+            {{ locale === 'id' ? category.desc_id : category.desc }}
+          </p>
+        </div>
+      </NuxtLinkLocale>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
+const props = defineProps<{
+  activeSlug?: string
+}>()
+
+const { locale } = useI18n()
 const { categories } = useCategories()
+
+function isActive(link: string) {
+  if (!props.activeSlug) return false
+  return link.endsWith(`/${props.activeSlug}`)
+}
 </script>

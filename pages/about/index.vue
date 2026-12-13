@@ -1,226 +1,288 @@
 <template>
-  <div class="flex container mx-auto max-w-4xl">
+  <div class="min-h-screen bg-[#FAF8F5] text-stone-900 flex flex-col">
     <NavBar />
-  </div>
-  <div class="bg-white text-gray-800" data-theme="dark">
+
     <!-- Hero Section -->
     <section
-      class="relative h-[60vh] md:h-[70vh] flex items-center justify-center bg-cover bg-center"
+      data-theme="dark"
+      class="relative min-h-[60vh] md:min-h-[68vh] flex items-center justify-center bg-cover bg-center"
       style="background-image: url('https://res.cloudinary.com/dwn4gzaqp/image/upload/v1756181497/About_Us_gopj3h.webp');"
     >
-      <div class="absolute inset-0 bg-black/40"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-stone-950/75 via-stone-900/55 to-stone-950/70"></div>
       <div
-        class="relative z-10 text-center text-white px-4 container"
-        data-aos="fade-up"
-        data-aos-duration="1200"
-      >
-        <h1 class="text-3xl md:text-5xl font-bold mb-4">
-          Crafted with Heart, Inspired by Tradition
-        </h1>
-        <p class="text-base md:text-xl max-w-2xl mx-auto">
-          Furniture that carries the soul of Jepara into your home.
-        </p>
-      </div>
-    </section>
-    <!-- Our Story -->
-    <section class="py-16 px-6 md:px-20 text-center" data-theme="light">
-      <h2 class="text-2xl md:text-3xl font-bold mb-6" data-aos="fade-up">
-        Our Story
-      </h2>
-      <p
-        class="max-w-2xl mx-auto text-base md:text-lg leading-relaxed text-gray-600"
-        data-aos="fade-up"
-        data-aos-delay="150"
-      >
-        Welcome to <span class="font-semibold">CV Sabilajati Mebel Jepara</span>,
-        where the timeless beauty of Indonesian wood craftsmanship meets modern living.
-        Although our company was officially registered in 2021, our roots trace back much
-        further—deep into the woodworking traditions of Jepara, a town globally celebrated
-        for its mastery of teak furniture.
-      </p>
-      <p
-        class="max-w-2xl mx-auto text-base md:text-lg leading-relaxed text-gray-600 mt-6"
-        data-aos="fade-up"
-        data-aos-delay="250"
-      >
-        We craft a wide range of wooden products: elegant <span class="font-semibold">gazebos</span>, warm
-        <span class="font-semibold">café furniture</span>, sturdy <span class="font-semibold">school furniture</span>,
-        traditional <span class="font-semibold">wooden houses</span>, and bespoke pieces for private homes.
-        Depending on the character of each project, we work with <span class="font-semibold">teak</span>,
-        <span class="font-semibold">mahogany</span>, and <span class="font-semibold">coconut wood</span> (especially for gazebos)—
-        materials we choose for their strength, durability, and natural charm.
-      </p>
-      <img
-        src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80"
-        alt="Artisan carving teak wood"
-        class="mt-10 rounded-2xl shadow-lg mx-auto w-full max-w-3xl"
-        data-aos="zoom-in"
-        data-aos-delay="350"
-      />
-    </section>
-    
-    <div class="py-4"></div>
-    <section class="py-8">
-      <div class="mx-auto px-6">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center" data-aos="fade-up">
-          <div class="space-y-2">
-            <div class="flex justify-center font-bold">
-              <div class="text-6xl">
-                10K
-              </div>
-              <div class="text-3xl">+</div>
-            </div>
-            <div class="text-sm text-gray-600">
-              Products Delivered with dedication to quality and timeless design.
-            </div>
-          </div>
-          <div class="space-y-2">
-            <div class="flex justify-center font-bold">
-              <div class="text-6xl">
-                10
-              </div>
-              <div class="text-3xl">+</div>
-            </div>
-            <div class="text-sm text-gray-600">
-              Projects Completed with precision, passion, and purpose.
-            </div>
-          </div>
-          <div class="space-y-2">
-            <div class="flex justify-center font-bold">
-              <div class="text-6xl">
-                300
-              </div>
-              <div class="text-3xl">+</div>
-            </div>
-            <div class="text-sm text-gray-600">
-              Satisfied Clients who trust us to bring their visions to life.
-            </div>
-          </div>
-          <div class="space-y-2">
-            <div class="flex justify-center font-bold">
-              <div class="text-6xl">
-                5
-              </div>
-              <div class="text-3xl">+</div>
-            </div>
-            <div class="text-sm text-gray-600">
-              Years of Experience that build trust and lasting partnerships.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    
-    <!-- The Soul of Jepara -->
-    <section class="py-16 px-6 md:px-20 grid md:grid-cols-2 gap-12 items-center" data-theme="light">
-      <div data-aos="fade-up">
-        <h2 class="text-2xl md:text-3xl font-bold mb-6">The Soul of Jepara</h2>
-        <p class="text-base md:text-lg leading-relaxed text-gray-600 max-w-2xl">
-          For centuries, Jepara has been the heart of Indonesia’s teak craftsmanship.
-          At Sabilajati, many of our artisans learned from their parents and grandparents.
-          Each piece is shaped by hand—subtle marks of skill and patience—so no two creations
-          are ever exactly the same.
-        </p>
-      </div>
-      <img
-        src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=80"
-        alt="Jepara workshop"
-        class="rounded-2xl shadow-lg"
-        data-aos="fade-up"
-      />
-    </section>
-    
-    <!-- Values -->
-    <section class="py-16 px-6 md:px-20 bg-gray-50 text-center" data-theme="light">
-      <h2 class="text-2xl md:text-3xl font-bold mb-12" data-aos="fade-up">
-        What We Believe
-      </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto">
-        <div data-aos="zoom-in" data-aos-delay="100">
-          <span class="text-4xl">🛠️</span>
-          <h3 class="mt-4 font-semibold text-lg">Craftsmanship</h3>
-          <p class="text-gray-600 text-sm md:text-base max-w-2xl mx-auto">
-            Handmade by skilled artisans from Jepara.
-          </p>
-        </div>
-        <div data-aos="zoom-in" data-aos-delay="200">
-          <span class="text-4xl">🌿</span>
-          <h3 class="mt-4 font-semibold text-lg">Authentic Materials</h3>
-          <p class="text-gray-600 text-sm md:text-base max-w-2xl mx-auto">
-            Teak, mahogany, and coconut wood selected for strength and beauty.
-          </p>
-        </div>
-        <div data-aos="zoom-in" data-aos-delay="300">
-          <span class="text-4xl">🕰️</span>
-          <h3 class="mt-4 font-semibold text-lg">Built to Last</h3>
-          <p class="text-gray-600 text-sm md:text-base max-w-2xl mx-auto">
-            Designs meant to serve families and spaces for years.
-          </p>
-        </div>
-        <div data-aos="zoom-in" data-aos-delay="400">
-          <span class="text-4xl">🌍</span>
-          <h3 class="mt-4 font-semibold text-lg">Global Vision</h3>
-          <p class="text-gray-600 text-sm md:text-base max-w-2xl mx-auto">
-            Preparing to bring Jepara’s artistry to customers worldwide.
-          </p>
-        </div>
-      </div>
-    </section>
-    
-    <!-- Behind Every Piece -->
-    <section class="py-16 px-6 md:px-20 text-center" data-theme="light">
-      <blockquote
-        class="text-xl md:text-2xl italic text-gray-700 max-w-2xl mx-auto"
-        data-aos="fade-up"
-      >
-        "Every gazebo, chair, and cabinet carries a piece of our soul. When you bring
-        our furniture into your space, you are not just buying wood—you are keeping a
-        tradition alive."
-      </blockquote>
-      <img
-        src="https://res.cloudinary.com/dwn4gzaqp/image/upload/v1756181497/About_Us_gopj3h.webp"
-        alt="Jepara artisan portrait"
-        class="mt-10 rounded-full w-32 h-32 md:w-40 md:h-40 mx-auto shadow-lg object-cover"
-        data-aos="zoom-in"
-        data-aos-delay="200"
-      />
-    </section>
-    
-    <!-- Call to Action -->
-    <section
-      class="relative h-[50vh] flex items-center justify-center bg-red-700"
-    >
-      <div
-        class="relative z-10 text-center text-white px-4"
+        class="relative z-10 text-center text-white px-6 max-w-3xl mx-auto pt-20 pb-12"
         data-aos="fade-up"
         data-aos-duration="1000"
       >
-        <div class="tracking-widest text-sm">Learn More</div>
-        <h2 class="text-2xl md:text-4xl font-bold mb-6 max-w-2xl mx-auto">
-          About Our Company
-        </h2>
-        <div class="text-base line-clamp-3">
-          Download Our Company Profile to learn more about our company, history and the products we've made.
-        </div>
-        <div class="py-3"></div>
-        <NuxtLink
-          to="https://docs.google.com/viewerng/viewer?url=https://sbjbeta.vercel.app/pdf/company-profile.pdf"
-          class="inline-block bg-amber-600 hover:bg-amber-700 text-white font-semibold px-6 py-3 rounded-full shadow-lg transition"
-        >
-          Download / View
-        </NuxtLink>
+        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest bg-white/15 backdrop-blur-md border border-white/25 mb-5">
+          {{ $t('about.badge') }}
+        </span>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4 leading-tight">
+          {{ $t('about.heroTitle') }}
+        </h1>
+        <p class="text-base md:text-lg text-stone-200 max-w-xl mx-auto leading-relaxed">
+          {{ $t('about.heroSubtitle') }}
+        </p>
       </div>
     </section>
-    <FAB />
-    </div>
-    <div class="py-8"></div>
-    <div>
-      <div class="text-center font-bold text-7xl md:text-9xl -mb-3">
-        SABILAJATI
+
+    <!-- Our Story -->
+    <section class="py-16 md:py-20 px-6" data-theme="light">
+      <div class="max-w-4xl mx-auto text-center">
+        <p class="text-xs font-semibold uppercase tracking-widest text-amber-800 mb-2" data-aos="fade-up">
+          {{ $t('about.storyLabel') }}
+        </p>
+        <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-stone-900 mb-6" data-aos="fade-up">
+          {{ $t('about.storyTitle') }}
+        </h2>
+        <p
+          class="text-base md:text-lg leading-relaxed text-stone-600 max-w-2xl mx-auto"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
+          {{ $t('about.storyP1') }}
+        </p>
+        <p
+          class="text-base md:text-lg leading-relaxed text-stone-600 max-w-2xl mx-auto mt-5"
+          data-aos="fade-up"
+          data-aos-delay="200"
+        >
+          {{ $t('about.storyP2') }}
+        </p>
+        <div
+          class="mt-10 rounded-3xl overflow-hidden border border-stone-200 bg-white shadow-sm"
+          data-aos="zoom-in"
+          data-aos-delay="250"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80"
+            alt="Artisan carving teak wood"
+            class="w-full aspect-[16/9] object-cover"
+          />
+        </div>
       </div>
-      <Footer />
-    </div>
-  </template>
+    </section>
+
+    <!-- Stats Bento Grid -->
+    <section class="pb-16 md:pb-20 px-6" data-theme="light">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" data-aos="fade-up">
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 text-center shadow-sm">
+            <div class="inline-flex items-baseline justify-center font-bold text-amber-800">
+              <span class="text-5xl tracking-tight">10K</span>
+              <span class="text-2xl ml-0.5">+</span>
+            </div>
+            <p class="mt-3 text-sm text-stone-600 leading-relaxed">
+              {{ $t('about.stats.products') }}
+            </p>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 text-center shadow-sm">
+            <div class="inline-flex items-baseline justify-center font-bold text-amber-800">
+              <span class="text-5xl tracking-tight">10</span>
+              <span class="text-2xl ml-0.5">+</span>
+            </div>
+            <p class="mt-3 text-sm text-stone-600 leading-relaxed">
+              {{ $t('about.stats.projects') }}
+            </p>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 text-center shadow-sm">
+            <div class="inline-flex items-baseline justify-center font-bold text-amber-800">
+              <span class="text-5xl tracking-tight">300</span>
+              <span class="text-2xl ml-0.5">+</span>
+            </div>
+            <p class="mt-3 text-sm text-stone-600 leading-relaxed">
+              {{ $t('about.stats.clients') }}
+            </p>
+          </div>
+          <div class="bg-white border border-stone-200 rounded-2xl p-6 text-center shadow-sm">
+            <div class="inline-flex items-baseline justify-center font-bold text-amber-800">
+              <span class="text-5xl tracking-tight">5</span>
+              <span class="text-2xl ml-0.5">+</span>
+            </div>
+            <p class="mt-3 text-sm text-stone-600 leading-relaxed">
+              {{ $t('about.stats.years') }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Soul of Jepara -->
+    <section class="pb-16 md:pb-20 px-6" data-theme="light">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <div data-aos="fade-up">
+          <p class="text-xs font-semibold uppercase tracking-widest text-amber-800 mb-2">
+            {{ $t('about.soulLabel') }}
+          </p>
+          <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-stone-900 mb-5">
+            {{ $t('about.soulTitle') }}
+          </h2>
+          <p class="text-base md:text-lg leading-relaxed text-stone-600">
+            {{ $t('about.soulDesc') }}
+          </p>
+        </div>
+        <div
+          class="rounded-3xl overflow-hidden border border-stone-200 bg-white shadow-sm"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=80"
+            alt="Jepara workshop"
+            class="w-full aspect-[4/3] object-cover"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- What We Believe -->
+    <section class="py-16 md:py-20 px-6 bg-stone-100/70 border-y border-stone-200/80" data-theme="light">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12" data-aos="fade-up">
+          <p class="text-xs font-semibold uppercase tracking-widest text-amber-800 mb-2">
+            {{ $t('about.valuesLabel') }}
+          </p>
+          <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-stone-900">
+            {{ $t('about.valuesTitle') }}
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div
+            class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm"
+            data-aos="fade-up"
+            data-aos-delay="50"
+          >
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-5">
+              <Icon name="tabler:hammer" class="w-6 h-6" />
+            </div>
+            <h3 class="font-bold text-stone-900 text-lg mb-2">
+              {{ $t('about.values.craftTitle') }}
+            </h3>
+            <p class="text-stone-600 text-sm leading-relaxed">
+              {{ $t('about.values.craftDesc') }}
+            </p>
+          </div>
+
+          <div
+            class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm"
+            data-aos="fade-up"
+            data-aos-delay="120"
+          >
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-5">
+              <Icon name="tabler:leaf" class="w-6 h-6" />
+            </div>
+            <h3 class="font-bold text-stone-900 text-lg mb-2">
+              {{ $t('about.values.materialTitle') }}
+            </h3>
+            <p class="text-stone-600 text-sm leading-relaxed">
+              {{ $t('about.values.materialDesc') }}
+            </p>
+          </div>
+
+          <div
+            class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm"
+            data-aos="fade-up"
+            data-aos-delay="190"
+          >
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-5">
+              <Icon name="tabler:clock-hour-4" class="w-6 h-6" />
+            </div>
+            <h3 class="font-bold text-stone-900 text-lg mb-2">
+              {{ $t('about.values.durabilityTitle') }}
+            </h3>
+            <p class="text-stone-600 text-sm leading-relaxed">
+              {{ $t('about.values.durabilityDesc') }}
+            </p>
+          </div>
+
+          <div
+            class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm"
+            data-aos="fade-up"
+            data-aos-delay="260"
+          >
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-5">
+              <Icon name="tabler:world" class="w-6 h-6" />
+            </div>
+            <h3 class="font-bold text-stone-900 text-lg mb-2">
+              {{ $t('about.values.globalTitle') }}
+            </h3>
+            <p class="text-stone-600 text-sm leading-relaxed">
+              {{ $t('about.values.globalDesc') }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="py-16 md:py-20 px-6" data-theme="light">
+      <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+        <Icon name="tabler:quote" class="w-10 h-10 text-amber-700/60 mx-auto mb-5" />
+        <blockquote class="text-xl md:text-2xl font-medium italic text-stone-800 leading-relaxed">
+          “{{ $t('about.quote') }}”
+        </blockquote>
+        <div class="mt-8 flex flex-col items-center gap-3">
+          <img
+            src="https://res.cloudinary.com/dwn4gzaqp/image/upload/v1756181497/About_Us_gopj3h.webp"
+            alt="Jepara artisan portrait"
+            class="w-20 h-20 rounded-full object-cover border-2 border-white shadow-md"
+          />
+          <p class="text-xs font-semibold uppercase tracking-widest text-stone-500">
+            CV Sabilajati Mebel Jepara
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="pb-16 md:pb-20 px-6" data-theme="light">
+      <div class="max-w-6xl mx-auto">
+        <div
+          class="bg-stone-900 text-white rounded-3xl px-6 py-12 md:px-14 md:py-16 text-center shadow-sm"
+          data-aos="fade-up"
+        >
+          <p class="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-3">
+            {{ $t('about.ctaLabel') }}
+          </p>
+          <h2 class="text-2xl md:text-4xl font-bold tracking-tight mb-4 max-w-2xl mx-auto">
+            {{ $t('about.ctaTitle') }}
+          </h2>
+          <p class="text-sm md:text-base text-stone-300 max-w-xl mx-auto mb-8 leading-relaxed">
+            {{ $t('about.ctaDesc') }}
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <NuxtLinkLocale
+              to="/products"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-amber-700 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-full transition"
+            >
+              <span>{{ $t('about.ctaCatalog') }}</span>
+              <Icon name="tabler:arrow-right" class="w-4 h-4" />
+            </NuxtLinkLocale>
+            <NuxtLinkLocale
+              to="/contacts"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3 rounded-full border border-white/20 transition"
+            >
+              <Icon name="tabler:message-circle" class="w-4 h-4" />
+              <span>{{ $t('about.ctaConsult') }}</span>
+            </NuxtLinkLocale>
+            <a
+              href="https://docs.google.com/viewerng/viewer?url=https://sbjbeta.vercel.app/pdf/company-profile.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-stone-300 hover:text-white font-medium px-5 py-3 rounded-full transition text-sm"
+            >
+              <Icon name="tabler:file-type-pdf" class="w-4 h-4" />
+              <span>{{ $t('about.ctaProfile') }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FAB />
+    <Footer />
+  </div>
+</template>
 <script setup>
 // SEO
 useHead({

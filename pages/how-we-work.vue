@@ -1,140 +1,174 @@
 <template>
-  <div class="flex container mx-auto max-w-4xl">
-    <Nav />
-  </div>
-  <section class="relative bg-white text-gray-800">
+  <div class="min-h-screen bg-[#FAF8F5] text-stone-900 flex flex-col">
+    <NavBar />
+
     <!-- Hero -->
-    <section 
-      class="relative h-[60vh] bg-cover bg-center flex items-center justify-center text-center text-white"
-      style="background-image: url('https://res.cloudinary.com/dwn4gzaqp/image/upload/v1756094939/How_We_Work_sho6ly.webp');" data-theme="light"
+    <section
+      data-theme="dark"
+      class="relative min-h-[55vh] md:min-h-[62vh] bg-cover bg-center flex items-center justify-center text-center text-white"
+      style="background-image: url('https://res.cloudinary.com/dwn4gzaqp/image/upload/v1756094939/How_We_Work_sho6ly.webp');"
     >
-      <div class="absolute inset-0"></div>
-      <div class="relative z-10 px-6">
-        <h1 class="text-5xl font-bold mb-4">How We Work</h1>
-        <p class="text-lg max-w-2xl mx-auto">
-          From raw wood to timeless furniture, this is the journey we walk with care and passion.
+      <div class="absolute inset-0 bg-gradient-to-b from-stone-950/75 via-stone-900/55 to-stone-950/70"></div>
+      <div class="relative z-10 px-6 max-w-3xl mx-auto pt-20 pb-12">
+        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest bg-white/15 backdrop-blur-md border border-white/25 mb-5">
+          {{ $t('howWeWork.badge') }}
+        </span>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">
+          {{ $t('howWeWork.heroTitle') }}
+        </h1>
+        <p class="text-base md:text-lg text-stone-200 max-w-2xl mx-auto leading-relaxed">
+          {{ $t('howWeWork.heroSubtitle') }}
         </p>
       </div>
     </section>
 
-    <!-- Section 1: Forest -->
-    <div class="max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-2 gap-10 items-center">
-      <div>
-        <h3 class="text-2xl font-semibold mb-4">From the Forest</h3>
-        <p class="text-gray-700 leading-relaxed">
-          Deep in the forests of Java, every log has a story waiting to be told. 
-          Our journey begins with teak, mahogany, and coconut wood — chosen not only for strength, 
-          but for the spirit within each grain. A knot here, a curve there: nature leaves its 
-          fingerprints, and we honor them.
-        </p>
-      </div>
-      <div>
-        <img 
-          src="https://www.gotravelly.com/blog/wp-content/uploads/2019/05/hutan-playen-gunungkidul.jpg" 
-          alt="Logs of wood in forest" 
-          class="rounded-2xl shadow-lg"
-        />
-      </div>
-    </div>
+    <!-- 4-Step Editorial Process Timeline -->
+    <section class="py-16 md:py-20 px-6" data-theme="light">
+      <div class="max-w-6xl mx-auto space-y-8 md:space-y-12">
+        <!-- Step 01 -->
+        <article class="bg-white border border-stone-200 rounded-3xl p-5 md:p-8 grid md:grid-cols-2 gap-6 md:gap-10 items-center shadow-sm">
+          <div class="space-y-4">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-widest bg-amber-100 text-amber-800">
+              01
+            </span>
+            <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-stone-900">
+              {{ $t('howWeWork.steps.s1Title') }}
+            </h2>
+            <p class="text-stone-600 text-base leading-relaxed">
+              {{ $t('howWeWork.steps.s1Desc') }}
+            </p>
+          </div>
+          <div class="rounded-2xl overflow-hidden bg-stone-100">
+            <img
+              src="https://www.gotravelly.com/blog/wp-content/uploads/2019/05/hutan-playen-gunungkidul.jpg"
+              alt="Logs of wood in forest"
+              class="w-full aspect-[4/3] object-cover"
+            />
+          </div>
+        </article>
 
-    <!-- Section 2: Workshop -->
-    <section class="max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-2 gap-10 items-center">
-      <div class="order-2 md:order-1">
-        <img 
-          src="https://images.pexels.com/photos/5974334/pexels-photo-5974334.jpeg" 
-          alt="Artisan working on wood" 
-          class="rounded-2xl shadow-lg"
-        />
-      </div>
-      <div class="order-1 md:order-2">
-        <h3 class="text-2xl font-semibold mb-4">In the Workshop</h3>
-        <p class="text-gray-700 leading-relaxed">
-          Once the wood arrives at our workshop, it is welcomed by hands that have known this 
-          craft for generations. Carpenters, sculptors, and finishers move in rhythm, blending 
-          inherited tradition with quiet innovation. The sound of chisels and the scent of 
-          freshly carved wood fill the air, turning raw material into forms of warmth and character.
-        </p>
+        <!-- Step 02 -->
+        <article class="bg-white border border-stone-200 rounded-3xl p-5 md:p-8 grid md:grid-cols-2 gap-6 md:gap-10 items-center shadow-sm">
+          <div class="order-2 md:order-1 rounded-2xl overflow-hidden bg-stone-100">
+            <img
+              src="https://images.pexels.com/photos/5974334/pexels-photo-5974334.jpeg"
+              alt="Artisan working on wood"
+              class="w-full aspect-[4/3] object-cover"
+            />
+          </div>
+          <div class="order-1 md:order-2 space-y-4">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-widest bg-amber-100 text-amber-800">
+              02
+            </span>
+            <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-stone-900">
+              {{ $t('howWeWork.steps.s2Title') }}
+            </h2>
+            <p class="text-stone-600 text-base leading-relaxed">
+              {{ $t('howWeWork.steps.s2Desc') }}
+            </p>
+          </div>
+        </article>
+
+        <!-- Step 03 -->
+        <article class="bg-white border border-stone-200 rounded-3xl p-5 md:p-8 grid md:grid-cols-2 gap-6 md:gap-10 items-center shadow-sm">
+          <div class="space-y-4">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-widest bg-amber-100 text-amber-800">
+              03
+            </span>
+            <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-stone-900">
+              {{ $t('howWeWork.steps.s3Title') }}
+            </h2>
+            <p class="text-stone-600 text-base leading-relaxed">
+              {{ $t('howWeWork.steps.s3Desc') }}
+            </p>
+          </div>
+          <div class="rounded-2xl overflow-hidden bg-stone-100">
+            <img
+              src="https://images.pexels.com/photos/4491916/pexels-photo-4491916.jpeg"
+              alt="Wood finishing process"
+              class="w-full aspect-[4/3] object-cover"
+            />
+          </div>
+        </article>
+
+        <!-- Step 04 -->
+        <article class="bg-white border border-stone-200 rounded-3xl p-5 md:p-8 grid md:grid-cols-2 gap-6 md:gap-10 items-center shadow-sm">
+          <div class="order-2 md:order-1 rounded-2xl overflow-hidden bg-stone-100">
+            <img
+              src="https://images.pexels.com/photos/276528/pexels-photo-276528.jpeg"
+              alt="Finished furniture in home"
+              class="w-full aspect-[4/3] object-cover"
+            />
+          </div>
+          <div class="order-1 md:order-2 space-y-4">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-widest bg-amber-100 text-amber-800">
+              04
+            </span>
+            <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-stone-900">
+              {{ $t('howWeWork.steps.s4Title') }}
+            </h2>
+            <p class="text-stone-600 text-base leading-relaxed">
+              {{ $t('howWeWork.steps.s4Desc') }}
+            </p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Section 3: Finishing -->
-    <section class="max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-2 gap-10 items-center">
-      <div>
-        <h3 class="text-2xl font-semibold mb-4">The Finishing Touch</h3>
-        <p class="text-gray-700 leading-relaxed">
-          Finishing is not just polishing; it is revealing. With patience, we let the wood’s soul 
-          shine — grain lines glowing under gentle oils, surfaces softened to touch, strength secured 
-          for years to come.
-        </p>
-      </div>
-      <div>
-        <img 
-          src="https://images.pexels.com/photos/4491916/pexels-photo-4491916.jpeg" 
-          alt="Wood finishing process" 
-          class="rounded-2xl shadow-lg"
-        />
+    <!-- Bottom Navigation Cards -->
+    <section class="pb-16 md:pb-20 px-6" data-theme="light">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+        <NuxtLinkLocale
+          to="/about"
+          class="group relative h-56 md:h-64 rounded-3xl overflow-hidden flex items-center justify-center text-white shadow-sm"
+        >
+          <img
+            src="https://images.pexels.com/photos/5466226/pexels-photo-5466226.jpeg"
+            alt=""
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-stone-900/45 to-stone-900/35"></div>
+          <div class="relative z-10 text-center px-6">
+            <div class="inline-flex items-center gap-2.5 text-2xl md:text-3xl font-bold tracking-tight">
+              <Icon
+                name="tabler:arrow-left"
+                class="w-6 h-6 transition-transform duration-300 group-hover:-translate-x-1.5"
+              />
+              <span>{{ $t('howWeWork.navWhoWeAre') }}</span>
+            </div>
+            <p class="text-xs md:text-sm text-stone-200 mt-1.5">
+              {{ $t('howWeWork.navWhoWeAreSub') }}
+            </p>
+          </div>
+        </NuxtLinkLocale>
+
+        <NuxtLinkLocale
+          to="/projects"
+          class="group relative h-56 md:h-64 rounded-3xl overflow-hidden flex items-center justify-center text-white shadow-sm"
+        >
+          <img
+            src="https://images.pexels.com/photos/33537946/pexels-photo-33537946.jpeg"
+            alt=""
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-stone-900/45 to-stone-900/35"></div>
+          <div class="relative z-10 text-center px-6">
+            <div class="inline-flex items-center gap-2.5 text-2xl md:text-3xl font-bold tracking-tight">
+              <span>{{ $t('howWeWork.navProjects') }}</span>
+              <Icon
+                name="tabler:arrow-right"
+                class="w-6 h-6 transition-transform duration-300 group-hover:translate-x-1.5"
+              />
+            </div>
+            <p class="text-xs md:text-sm text-stone-200 mt-1.5">
+              {{ $t('howWeWork.navProjectsSub') }}
+            </p>
+          </div>
+        </NuxtLinkLocale>
       </div>
     </section>
 
-    <!-- Section 4: The Result -->
-    <section class="max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-2 gap-10 items-center">
-      <div class="order-2 md:order-1">
-        <img 
-          src="https://images.pexels.com/photos/276528/pexels-photo-276528.jpeg" 
-          alt="Finished furniture in home" 
-          class="rounded-2xl shadow-lg"
-        />
-      </div>
-      <div class="order-1 md:order-2">
-        <h3 class="text-2xl font-semibold mb-4">A Story Completed</h3>
-        <p class="text-gray-700 leading-relaxed">
-          What leaves our workshop is not mass-produced furniture. 
-          It is a piece of Java’s heritage, shaped by human touch, 
-          designed to travel across borders, and built to live for generations.
-        </p>
-      </div>
-    </section>
-
-    <!-- Who We Are -->
-    <div class="grid grid-cols-1 md:grid-cols-2">
-    <section 
-      class="relative bg-cover bg-center text-white text-center cursor-pointer flex items-center justify-center h-[24vh]"
-      style="background-image: url('https://images.pexels.com/photos/5466226/pexels-photo-5466226.jpeg');"
-    >
-      <div class="absolute inset-0 bg-black/20"></div>
-      <NuxtLinkLocale
-        to="/about"
-        class="group relative z-10 flex items-center gap-3 text-2xl md:text-5xl text-white transition-all hover:tracking-wide"
-      >
-        <!-- Icon Panah Kiri -->
-        <Icon
-          name="mdi:arrow-left"
-          class="w-8 h-8 md:w-10 md:h-10 transition-transform duration-300 group-hover:-translate-x-2"
-        />
-        <span class="flex items-center">Who We Are</span>
-      </NuxtLinkLocale>
-    </section>
-    <section 
-      class="relative bg-cover bg-center text-white text-center cursor-pointer flex items-center justify-center h-[24vh]"
-      style="background-image: url('https://images.pexels.com/photos/33537946/pexels-photo-33537946.jpeg');"
-    >
-      <div class="absolute inset-0 bg-black/20"></div>
-      <NuxtLinkLocale
-        to="/projects"
-        class="group relative z-10 flex items-center gap-3 text-2xl md:text-5xl text-white transition-all hover:tracking-wide"
-      >
-        <span class="flex items-center">Projects</span>
-        <Icon
-          name="mdi:arrow-right"
-          class="w-8 h-8 md:w-10 md:h-10 transition-transform duration-300 group-hover:translate-x-2"
-        />
-      </NuxtLinkLocale>
-    </section>
-    </div>
-  </section>
-  <FAB />
-  <div class="py-4"></div>
-  <div>
+    <FAB />
     <Footer />
   </div>
 </template>

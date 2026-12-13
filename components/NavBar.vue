@@ -1,46 +1,79 @@
 <template>
   <header>
-    <!-- Fixed Navbar -->
-    <div
-      class="fixed top-0 left-0 w-full z-50 transition-colors duration-300"
-      :class="isDark ? 'bg-transparent' : 'bg-white/80 backdrop-blur-md shadow-sm'"
-    >
-      <div class="container mx-auto flex items-center justify-between px-4 py-5">
+    <!-- Floating Liquid Glass Navbar -->
+    <div class="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
+      <div
+        class="pointer-events-auto max-w-5xl mx-auto rounded-full px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between transition-all duration-300"
+        :class="isDark ? 'liquid-glass-dark text-white' : 'liquid-glass-light text-stone-900'"
+      >
         <!-- Logo -->
-        <h1 :class="textColorClass" class="text-xl font-bold transition-colors duration-300">
-          <NuxtLinkLocale to="/">Sabilajati Jepara</NuxtLinkLocale>
+        <h1 class="text-base sm:text-lg font-bold tracking-tight shrink-0">
+          <NuxtLinkLocale to="/" class="hover:opacity-80 transition">Sabilajati Jepara</NuxtLinkLocale>
         </h1>
 
         <!-- Desktop Menu -->
-        <nav class="hidden md:flex items-center space-x-6">
-          <NuxtLinkLocale to="/" :class="textColorClass + ' hover:opacity-70 transition'">{{ $t('Home') }}</NuxtLinkLocale>
-          <NuxtLinkLocale to="/about" :class="textColorClass + ' hover:opacity-70 transition'">{{ $t('About') }}</NuxtLinkLocale>
-          <NuxtLinkLocale to="/how-we-work" :class="textColorClass + ' hover:opacity-70 transition'">
+        <nav class="hidden md:flex items-center space-x-1 text-sm font-medium">
+          <NuxtLinkLocale
+            to="/"
+            class="px-3 py-1.5 rounded-full transition"
+            :class="isDark ? 'hover:bg-white/15' : 'hover:bg-black/5'"
+          >
+            {{ $t('Home') }}
+          </NuxtLinkLocale>
+          <NuxtLinkLocale
+            to="/about"
+            class="px-3 py-1.5 rounded-full transition"
+            :class="isDark ? 'hover:bg-white/15' : 'hover:bg-black/5'"
+          >
+            {{ $t('About') }}
+          </NuxtLinkLocale>
+          <NuxtLinkLocale
+            to="/how-we-work"
+            class="px-3 py-1.5 rounded-full transition"
+            :class="isDark ? 'hover:bg-white/15' : 'hover:bg-black/5'"
+          >
             {{ $t('How We Work') }}
           </NuxtLinkLocale>
-          <NuxtLinkLocale to="/projects" :class="textColorClass + ' hover:opacity-70 transition'">
+          <NuxtLinkLocale
+            to="/projects"
+            class="px-3 py-1.5 rounded-full transition"
+            :class="isDark ? 'hover:bg-white/15' : 'hover:bg-black/5'"
+          >
             {{ $t('Projects') }}
           </NuxtLinkLocale>
-          <a href="https://blog.sabilajati.com" target="_blank" rel="noopener noreferrer" :class="textColorClass + ' hover:opacity-70 transition'">Blog</a>
-          <NuxtLinkLocale to="/contacts" :class="textColorClass + ' hover:opacity-70 transition'">{{ $t('Contact') }}</NuxtLinkLocale>
+          <a
+            href="https://blog.sabilajati.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-full transition"
+            :class="isDark ? 'hover:bg-white/15' : 'hover:bg-black/5'"
+          >
+            Blog
+          </a>
+          <NuxtLinkLocale
+            to="/contacts"
+            class="px-3 py-1.5 rounded-full transition"
+            :class="isDark ? 'hover:bg-white/15' : 'hover:bg-black/5'"
+          >
+            {{ $t('Contact') }}
+          </NuxtLinkLocale>
 
           <!-- Language Switcher -->
           <div
-            class="flex items-center space-x-1 text-xs font-semibold border rounded-full px-2.5 py-1 transition-colors"
-            :class="isDark ? 'border-white/40 text-white' : 'border-gray-300 text-gray-800'"
+            class="ml-2 flex items-center space-x-1 text-xs font-semibold rounded-full p-1 transition-colors"
+            :class="isDark ? 'bg-white/10 border border-white/20 text-white' : 'bg-black/5 border border-black/10 text-stone-800'"
           >
             <NuxtLink
               :to="switchLocalePath('en')"
-              class="px-1.5 py-0.5 rounded-full transition"
-              :class="locale === 'en' ? (isDark ? 'bg-white text-black' : 'bg-black text-white') : 'opacity-70 hover:opacity-100'"
+              class="px-2 py-0.5 rounded-full transition"
+              :class="locale === 'en' ? (isDark ? 'bg-white text-black shadow-sm' : 'bg-stone-900 text-white shadow-sm') : 'opacity-70 hover:opacity-100'"
             >
               EN
             </NuxtLink>
-            <span class="opacity-40">|</span>
             <NuxtLink
               :to="switchLocalePath('id')"
-              class="px-1.5 py-0.5 rounded-full transition"
-              :class="locale === 'id' ? (isDark ? 'bg-white text-black' : 'bg-black text-white') : 'opacity-70 hover:opacity-100'"
+              class="px-2 py-0.5 rounded-full transition"
+              :class="locale === 'id' ? (isDark ? 'bg-white text-black shadow-sm' : 'bg-stone-900 text-white shadow-sm') : 'opacity-70 hover:opacity-100'"
             >
               ID
             </NuxtLink>
@@ -50,12 +83,13 @@
         <!-- Mobile Menu Button -->
         <div class="md:hidden">
           <button
-            :class="textColorClass + ' flex items-center space-x-1 border rounded-full px-3 py-2 hover:opacity-70'"
+            class="flex items-center space-x-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition"
+            :class="isDark ? 'bg-white/15 hover:bg-white/25 text-white border border-white/25' : 'bg-black/5 hover:bg-black/10 text-stone-900 border border-black/10'"
             :aria-expanded="isMenuOpen"
             aria-label="Open navigation menu"
             @click="toggleMenu"
           >
-            <span class="text-xs">Menu</span>
+            <span>Menu</span>
             <Icon name="ci:menu-duo-lg" />
           </button>
         </div>
@@ -66,45 +100,48 @@
     <transition name="fade">
       <div
         v-if="isMenuOpen"
-        class="fixed inset-0 backdrop-blur-3xl flex flex-col text-xl px-4 py-6 z-50"
-        :class="isDark ? 'bg-black/70 text-white' : 'bg-white/95 text-black'"
+        class="fixed inset-0 backdrop-blur-3xl saturate-150 flex flex-col text-xl px-4 py-6 z-50"
+        :class="isDark ? 'bg-black/65 text-white' : 'bg-white/80 text-stone-900'"
       >
-        <div class="flex justify-between items-center">
-          <div class="font-bold text-xl">Sabilajati Jepara</div>
+        <div
+          class="max-w-5xl w-full mx-auto rounded-full px-4 py-2.5 flex justify-between items-center"
+          :class="isDark ? 'liquid-glass-dark' : 'liquid-glass-light'"
+        >
+          <div class="font-bold text-base sm:text-lg">Sabilajati Jepara</div>
           <button
-            class="flex items-center space-x-1 border rounded-full px-3 py-2 hover:opacity-70"
-            :class="isDark ? 'border-white/50 text-white' : 'border-black/30 text-black'"
+            class="flex items-center space-x-1 rounded-full px-3 py-1.5 text-xs font-semibold transition"
+            :class="isDark ? 'bg-white/15 text-white border border-white/25' : 'bg-black/5 text-stone-900 border border-black/10'"
             aria-label="Close navigation menu"
             @click="toggleMenu"
           >
-            <span class="text-xs">Close</span>
+            <span>Close</span>
             <Icon name="line-md:close-small" />
           </button>
         </div>
 
-        <div class="flex flex-col px-6 py-10 space-y-6">
-          <NuxtLinkLocale to="/" class="hover:opacity-70 text-2xl" @click="toggleMenu">{{ $t('Home') }}</NuxtLinkLocale>
-          <NuxtLinkLocale to="/about" class="hover:opacity-70 text-2xl" @click="toggleMenu">{{ $t('About') }}</NuxtLinkLocale>
-          <NuxtLinkLocale to="/how-we-work" class="hover:opacity-70 text-2xl" @click="toggleMenu">{{ $t('How We Work') }}</NuxtLinkLocale>
-          <NuxtLinkLocale to="/projects" class="hover:opacity-70 text-2xl" @click="toggleMenu">{{ $t('Projects') }}</NuxtLinkLocale>
-          <a href="https://blog.sabilajati.com" target="_blank" rel="noopener noreferrer" class="hover:opacity-70 text-2xl" @click="toggleMenu">Blog</a>
-          <NuxtLinkLocale to="/contacts" class="hover:opacity-70 text-2xl" @click="toggleMenu">{{ $t('Contact') }}</NuxtLinkLocale>
+        <div class="flex flex-col px-4 py-8 space-y-3 max-w-md w-full mx-auto">
+          <NuxtLinkLocale to="/" class="px-5 py-3 rounded-2xl hover:bg-white/15 transition text-xl font-medium" @click="toggleMenu">{{ $t('Home') }}</NuxtLinkLocale>
+          <NuxtLinkLocale to="/about" class="px-5 py-3 rounded-2xl hover:bg-white/15 transition text-xl font-medium" @click="toggleMenu">{{ $t('About') }}</NuxtLinkLocale>
+          <NuxtLinkLocale to="/how-we-work" class="px-5 py-3 rounded-2xl hover:bg-white/15 transition text-xl font-medium" @click="toggleMenu">{{ $t('How We Work') }}</NuxtLinkLocale>
+          <NuxtLinkLocale to="/projects" class="px-5 py-3 rounded-2xl hover:bg-white/15 transition text-xl font-medium" @click="toggleMenu">{{ $t('Projects') }}</NuxtLinkLocale>
+          <a href="https://blog.sabilajati.com" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl hover:bg-white/15 transition text-xl font-medium" @click="toggleMenu">Blog</a>
+          <NuxtLinkLocale to="/contacts" class="px-5 py-3 rounded-2xl hover:bg-white/15 transition text-xl font-medium" @click="toggleMenu">{{ $t('Contact') }}</NuxtLinkLocale>
 
-          <hr class="h-px my-2 border-0" :class="isDark ? 'bg-white/20' : 'bg-gray-200'" />
-          <div class="flex items-center space-x-4 text-sm font-semibold">
+          <hr class="h-px my-2 border-0" :class="isDark ? 'bg-white/20' : 'bg-black/10'" />
+          <div class="flex items-center space-x-3 px-2 text-sm font-semibold">
             <NuxtLink
               :to="switchLocalePath('en')"
               @click="toggleMenu"
-              class="px-3 py-1.5 rounded-full border"
-              :class="locale === 'en' ? (isDark ? 'bg-white text-black border-white' : 'bg-black text-white border-black') : 'opacity-70'"
+              class="px-4 py-2 rounded-full border transition"
+              :class="locale === 'en' ? (isDark ? 'bg-white text-black border-white' : 'bg-stone-900 text-white border-stone-900') : 'opacity-70'"
             >
               English
             </NuxtLink>
             <NuxtLink
               :to="switchLocalePath('id')"
               @click="toggleMenu"
-              class="px-3 py-1.5 rounded-full border"
-              :class="locale === 'id' ? (isDark ? 'bg-white text-black border-white' : 'bg-black text-white border-black') : 'opacity-70'"
+              class="px-4 py-2 rounded-full border transition"
+              :class="locale === 'id' ? (isDark ? 'bg-white text-black border-white' : 'bg-stone-900 text-white border-stone-900') : 'opacity-70'"
             >
               Indonesia
             </NuxtLink>
@@ -129,8 +166,6 @@ const switchLocalePath = useSwitchLocalePath()
 
 const isMenuOpen = ref(false)
 const isDark = ref(!props.light)
-
-const textColorClass = computed(() => (isDark.value ? 'text-white' : 'text-black'))
 
 function toggleMenu() {
   isMenuOpen.value = !isMenuOpen.value

@@ -88,6 +88,29 @@
     "quickLinks": "Quick Links",
     "contactUs": "Contact Us"
   },
+  "products": {
+    "searchPlaceholder": "Search furniture...",
+    "allCategories": "All Products",
+    "sortFeatured": "Featured",
+    "sortPriceAsc": "Price: Low to High",
+    "sortPriceDesc": "Price: High to Low",
+    "showing": "Showing {shown} of {total} products",
+    "noResults": "No products match your search.",
+    "contactPrice": "Contact for price",
+    "madeToOrder": "Made to Order · 2–6 Weeks · Custom Available",
+    "shippingNote": "Excludes shipping · Nationwide delivery from Jepara",
+    "specMaterial": "Selected Teak & Hardwood",
+    "specCustom": "Custom Size & Finishing",
+    "specProduction": "2–6 Weeks Production",
+    "specWarranty": "24h Delivery Claim",
+    "copyLink": "Copy Link",
+    "copied": "Copied!",
+    "goBack": "Go Back",
+    "relatedTitle": "You Might Also Like",
+    "selectVariant": "Select Variant",
+    "outOfStock": "Out of stock",
+    "startingFrom": "From {price}"
+  },
   "faqs": [
     {
       "question": "What types of furniture are available?",
@@ -163,5 +186,88 @@
         "a": "You can contact us via WhatsApp, Instagram, or the Contact page on our website."
       }
     ]
+  },
+  "about": {
+    "badge": "Jepara Woodcraft · Est. 2021",
+    "heroTitle": "Crafted with Heart, Inspired by Tradition",
+    "heroSubtitle": "Furniture that carries the soul of Jepara into your home.",
+    "storyLabel": "Our Heritage",
+    "storyTitle": "Our Story",
+    "storyP1": "Welcome to CV Sabilajati Mebel Jepara, where the timeless beauty of Indonesian wood craftsmanship meets modern living. Although our company was officially registered in 2021, our roots trace back much further—deep into the woodworking traditions of Jepara, a town globally celebrated for its mastery of teak furniture.",
+    "storyP2": "We craft a wide range of wooden products: elegant gazebos, warm café furniture, sturdy school furniture, traditional wooden houses, and bespoke pieces for private homes. Depending on the character of each project, we work with teak, mahogany, and coconut wood—materials chosen for their strength, durability, and natural charm.",
+    "stats": {
+      "products": "Products delivered with dedication to quality and timeless design.",
+      "projects": "Projects completed with precision, passion, and purpose.",
+      "clients": "Satisfied clients who trust us to bring their visions to life.",
+      "years": "Years of experience building trust and lasting partnerships."
+    },
+    "soulLabel": "Local Mastery",
+    "soulTitle": "The Soul of Jepara",
+    "soulDesc": "For centuries, Jepara has been the heart of Indonesia’s teak craftsmanship. At Sabilajati, many of our artisans learned from their parents and grandparents. Each piece is shaped by hand—subtle marks of skill and patience—so no two creations are ever exactly the same.",
+    "valuesLabel": "Our Philosophy",
+    "valuesTitle": "What We Believe",
+    "values": {
+      "craftTitle": "Craftsmanship",
+      "craftDesc": "Handmade by skilled artisans from Jepara.",
+      "materialTitle": "Authentic Materials",
+      "materialDesc": "Teak, mahogany, and coconut wood selected for strength and beauty.",
+      "durabilityTitle": "Built to Last",
+      "durabilityDesc": "Designs meant to serve families and spaces for years.",
+      "globalTitle": "Global Vision",
+      "globalDesc": "Bringing Jepara’s artistry to customers across Indonesia and worldwide."
+    },
+    "quote": "Every gazebo, chair, and cabinet carries a piece of our soul. When you bring our furniture into your space, you are not just buying wood—you are keeping a tradition alive.",
+    "ctaLabel": "Explore Sabilajati",
+    "ctaTitle": "Ready to Craft Your Space?",
+    "ctaDesc": "Browse our furniture catalog, consult your custom project with our team, or download our company profile.",
+    "ctaCatalog": "Browse Catalog",
+    "ctaConsult": "Consult With Us",
+    "ctaProfile": "Company Profile (PDF)"
+  },
+  "howWeWork": {
+    "badge": "Our Process",
+    "heroTitle": "How We Work",
+    "heroSubtitle": "From raw wood to timeless furniture, this is the journey we walk with care and passion.",
+    "steps": {
+      "s1Title": "From the Forest",
+      "s1Desc": "Deep in the forests of Java, every log has a story waiting to be told. Our journey begins with teak, mahogany, and coconut wood—chosen not only for strength, but for the character within each grain. A knot here, a curve there: nature leaves its fingerprints, and we honor them.",
+      "s2Title": "In the Workshop",
+      "s2Desc": "Once the wood arrives at our workshop, it is welcomed by hands that have known this craft for generations. Carpenters, sculptors, and finishers move in rhythm, blending inherited tradition with quiet innovation to turn raw material into forms of warmth and character.",
+      "s3Title": "The Finishing Touch",
+      "s3Desc": "Finishing is not just polishing; it is revealing. With patience, we let the wood’s soul shine—grain lines glowing under gentle oils, surfaces softened to the touch, and durability secured for years to come.",
+      "s4Title": "A Story Completed",
+      "s4Desc": "What leaves our workshop is not mass-produced furniture. It is a piece of Java’s heritage, shaped by human touch, designed to travel across borders, and built to live for generations."
+    },
+    "navWhoWeAre": "Who We Are",
+    "navWhoWeAreSub": "Our story & heritage",
+    "navProjects": "Projects",
+    "navProjectsSub": "Explore completed works"
+  },
+  "projectsPage": {
+    "badge": "Selected Works",
+    "title": "Our Projects",
+    "subtitle": "Here are some of our recent works in teak, mahogany, and coconut wood. Each project reflects our craftsmanship and dedication to timeless design.",
+    "empty": "No projects to display yet.",
+    "andMore": "And many more custom builds from Jepara.",
+    "ctaConsult": "Start a Custom Project",
+    "close": "Close preview",
+    "prev": "Previous image",
+    "next": "Next image"
+  },
+  "contacts": {
+    "badge": "Showroom & Workshop",
+    "title": "Get in Touch",
+    "subtitle": "Consult custom furniture, request a quote, or schedule a visit to our workshop in Jepara.",
+    "chatCardTitle": "Contact Us",
+    "chatCardDesc": "Our team typically responds within a few hours during business days.",
+    "whatsappBtn": "Chat via WhatsApp",
+    "phoneLabel": "Phone / WhatsApp",
+    "emailLabel": "Email",
+    "addressLabel": "Workshop Address",
+    "addressValue": "Jl. Raya Jepara - Bangsri KM 7, Jepara, Jawa Tengah 59452",
+    "faqTitle": "Need a Quick Answer?",
+    "faqDesc": "Check our FAQ for production times, custom orders, shipping, and warranty details.",
+    "mapTitle": "Sabilajati Workshop",
+    "openMaps": "Open in Google Maps"
   }
 }

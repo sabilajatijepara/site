@@ -1,83 +1,276 @@
 <template>
-  <div class="bg-gray-50 min-h-screen flex flex-col">
-    <div>
-      <NavProducts />
-    </div>
-    
-    <div class="py-8"></div>
-  <main class="flex-grow py-10 px-4 md:px-10">
-  <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
+  <div class="bg-[#FAF8F5] min-h-screen flex flex-col text-stone-900 pb-20 md:pb-0">
+    <NavProducts />
 
-    <!-- GALLERY -->
-    <div v-if="pending" class="space-y-4 animate-pulse">
-      <div class="w-full h-[320px] md:h-[480px] bg-gray-200 rounded-2xl"></div>
-      <div class="flex gap-3">
-        <div v-for="n in 4" :key="n" class="w-20 h-20 bg-gray-200 rounded-xl"></div>
+    <main class="flex-grow pt-24 md:pt-28 pb-12 px-4 md:px-8">
+      <div class="max-w-6xl mx-auto">
+        <!-- Visual Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="mb-6 text-xs sm:text-sm text-stone-500 flex items-center gap-2 flex-wrap">
+          <NuxtLinkLocale to="/" class="hover:text-stone-900 transition">{{ $t('Home') }}</NuxtLinkLocale>
+          <span>/</span>
+          <NuxtLinkLocale to="/products" class="hover:text-stone-900 transition">{{ locale === 'id' ? 'Produk' : 'Products' }}</NuxtLinkLocale>
+          <span>/</span>
+          <span class="text-stone-900 font-medium truncate max-w-[220px] sm:max-w-md">{{ displayName }}</span>
+        </nav>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-start">
+          <!-- GALLERY (Sticky on Desktop) -->
+          <div v-if="pending" class="space-y-4 animate-pulse">
+            <div class="w-full aspect-square bg-stone-200 rounded-2xl"></div>
+            <div class="flex gap-3">
+              <div v-for="n in 4" :key="n" class="w-20 h-20 bg-stone-200 rounded-xl"></div>
+            </div>
+          </div>
+
+          <div v-else class="flex flex-col md:sticky md:top-24">
+            <button
+              type="button"
+              @click="isZoomOpen = true"
+              class="group relative w-full overflow-hidden rounded-2xl bg-white border border-stone-200 shadow-sm cursor-zoom-in text-left"
+              aria-label="Zoom product image"
+            >
+              <img
+                :src="toWebP(activeImage, 800, 800)"
+                :alt="displayName"
+                class="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+              <span class="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm text-stone-700 text-xs font-medium px-3 py-1.5 rounded-full shadow-sm flex items-center gap-1.5">
+                <Icon name="heroicons:magnifying-glass-plus" class="w-4 h-4" />
+                Zoom
+              </span>
+            </button>
+
+            <div v-if="product?.imageURL?.length > 1" class="flex gap-2.5 mt-4 overflow-x-auto pb-2">
+              <button
+                v-for="(img, i) in product.imageURL"
+                :key="i"
+                type="button"
+                @click="activeImage = img"
+                :class="[
+                  'rounded-xl overflow-hidden w-20 h-20 shrink-0 border-2 transition',
+                  activeImage === img
+                    ? 'border-amber-700 ring-2 ring-amber-700/20'
+                    : 'border-stone-200 opacity-70 hover:opacity-100'
+                ]"
+              >
+                <img
+                  :src="toWebP(img, 160, 160)"
+                  :alt="`${displayName} thumbnail ${i + 1}`"
+                  class="w-full h-full object-cover"
+                />
+              </button>
+            </div>
+          </div>
+
+          <!-- INFO -->
+          <div v-if="pending" class="space-y-4 animate-pulse">
+            <div class="h-6 bg-stone-200 rounded w-1/3"></div>
+            <div class="h-10 bg-stone-200 rounded w-3/4"></div>
+            <div class="h-24 bg-stone-200 rounded"></div>
+          </div>
+
+          <div v-else class="flex flex-col space-y-6">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 bg-amber-100/80 px-3 py-1 rounded-full mb-3">
+                <Icon name="heroicons:sparkles" class="w-3.5 h-3.5" />
+                {{ $t('products.madeToOrder') }}
+              </span>
+
+              <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 leading-tight tracking-tight">
+                {{ displayName }}
+              </h1>
+
+              <div class="mt-3">
+                <p class="text-2xl sm:text-3xl font-bold text-amber-800">
+                  {{ formatPrice(activePrice) }}
+                </p>
+                <p class="text-xs text-stone-500 mt-1">
+                  {{ $t('products.shippingNote') }}
+                </p>
+              </div>
+            </div>
+
+            <!-- Variant Selector -->
+            <div v-if="variants.length > 0" class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-stone-800">
+                  {{ $t('products.selectVariant') }}
+                </span>
+                <span v-if="selectedVariant" class="text-xs font-medium text-amber-800">
+                  {{ variantLabel(selectedVariant) }}
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  v-for="variant in variants"
+                  :key="variant.id"
+                  type="button"
+                  @click="selectVariant(variant)"
+                  :class="[
+                    'px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-all text-left flex items-center gap-2',
+                    selectedVariant?.id === variant.id
+                      ? 'border-amber-700 bg-amber-50 text-amber-900 ring-1 ring-amber-700'
+                      : 'border-stone-200 bg-white text-stone-700 hover:border-stone-400',
+                    variant.inStock === false ? 'opacity-60' : ''
+                  ]"
+                >
+                  <span>{{ variantLabel(variant) }}</span>
+                  <span v-if="variant.inStock === false" class="text-[11px] text-red-600 font-semibold">
+                    ({{ $t('products.outOfStock') }})
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <hr class="h-px bg-stone-200 border-0" />
+
+            <!-- Description -->
+            <div>
+              <h2 class="text-sm font-semibold uppercase tracking-wider text-stone-500 mb-2">
+                {{ $t('Description') }}
+              </h2>
+              <p class="text-stone-700 leading-relaxed text-base whitespace-pre-line">
+                {{ displayDesc }}
+              </p>
+            </div>
+
+            <!-- Trust & Spec Highlights -->
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-stone-200/80 text-xs sm:text-sm text-stone-700">
+                <Icon name="tabler:wood" class="w-5 h-5 text-amber-700 shrink-0" />
+                <span>{{ $t('products.specMaterial') }}</span>
+              </div>
+              <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-stone-200/80 text-xs sm:text-sm text-stone-700">
+                <Icon name="tabler:ruler-measure" class="w-5 h-5 text-amber-700 shrink-0" />
+                <span>{{ $t('products.specCustom') }}</span>
+              </div>
+              <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-stone-200/80 text-xs sm:text-sm text-stone-700">
+                <Icon name="tabler:clock-hour-4" class="w-5 h-5 text-amber-700 shrink-0" />
+                <span>{{ $t('products.specProduction') }}</span>
+              </div>
+              <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-stone-200/80 text-xs sm:text-sm text-stone-700">
+                <Icon name="tabler:shield-check" class="w-5 h-5 text-amber-700 shrink-0" />
+                <span>{{ $t('products.specWarranty') }}</span>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <a
+                :href="whatsappLink"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white text-base font-semibold py-3.5 px-6 rounded-full transition-all shadow-sm hover:shadow-md flex-1"
+              >
+                <Icon name="mdi:whatsapp" class="w-5 h-5" />
+                <span>{{ $t('Buy WA') }}</span>
+              </a>
+
+              <button
+                type="button"
+                @click="copyProductLink"
+                class="inline-flex items-center justify-center gap-2 bg-white border border-stone-300 hover:border-stone-400 text-stone-800 text-sm font-semibold py-3.5 px-5 rounded-full transition-all"
+              >
+                <Icon :name="copied ? 'heroicons:check' : 'heroicons:link'" class="w-4 h-4" />
+                <span>{{ copied ? $t('products.copied') : $t('products.copyLink') }}</span>
+              </button>
+
+              <button
+                type="button"
+                @click="goBack"
+                class="inline-flex items-center justify-center border border-stone-300 hover:bg-stone-100 text-stone-700 text-sm font-semibold py-3.5 px-5 rounded-full transition-all"
+              >
+                {{ $t('products.goBack') }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Related Products -->
+        <section v-if="relatedProducts.length" class="mt-16 pt-10 border-t border-stone-200">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-stone-900">
+              {{ $t('products.relatedTitle') }}
+            </h2>
+            <NuxtLinkLocale
+              to="/products"
+              class="text-sm font-semibold text-amber-800 hover:underline"
+            >
+              {{ $t('products.allCategories') }} →
+            </NuxtLinkLocale>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
+            <ProductCard
+              v-for="item in relatedProducts"
+              :key="item.slug"
+              :name="item.name"
+              :image="item.image"
+              :slug="item.slug"
+              :price="item.price"
+            />
+          </div>
+        </section>
       </div>
-    </div>
+    </main>
 
-    <div v-else class="flex flex-col">
-      <div class="w-full overflow-hidden rounded-2xl bg-white">
+    <!-- Zoom Lightbox -->
+    <div
+      v-if="isZoomOpen"
+      class="fixed inset-0 bg-black/85 z-50 flex items-center justify-center p-4"
+      @click.self="isZoomOpen = false"
+    >
+      <div class="relative max-w-4xl w-full flex flex-col items-center">
+        <button
+          type="button"
+          @click="isZoomOpen = false"
+          aria-label="Close zoom preview"
+          class="absolute -top-12 right-0 bg-white/20 hover:bg-white/30 text-white rounded-full w-10 h-10 flex items-center justify-center transition"
+        >
+          ✕
+        </button>
         <img
-          :src="toWebP(activeImage, 480, 480)"
+          :src="seoImage"
           :alt="displayName"
-          class="w-full h-[320px] md:h-[480px] object-cover"
-        />
-      </div>
-      <div class="flex space-x-2 mt-4 overflow-x-auto py-2 px-4">
-        <img
-          v-for="(img, i) in product.imageURL"
-          :key="i"
-          :src="toWebP(img, 120, 120)"
-          :alt="`${displayName} thumbnail ${i + 1}`"
-          @click="activeImage = img"
-          :class="[
-            'rounded-xl cursor-pointer w-20 h-20 object-cover border',
-            activeImage === img ? 'border-black' : 'grayscale opacity-70 hover:opacity-100'
-          ]"
+          class="max-h-[82vh] w-auto object-contain rounded-2xl shadow-2xl"
         />
       </div>
     </div>
 
-    <!-- INFO -->
-    <div v-if="pending" class="space-y-4 animate-pulse">
-      <div class="h-10 bg-gray-200 rounded w-3/4"></div>
-      <div class="h-24 bg-gray-200 rounded"></div>
-    </div>
-
-    <div v-else class="flex flex-col justify-between space-y-6">
-      <div>
-        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight mb-2 tracking-tight">
-          {{ displayName }}
-        </h1>
-        <p class="text-2xl font-semibold text-blue-600 mb-6">
-          {{ formatPrice(product.price) }}
-        </p>
-        <hr class="h-px my-4 bg-gray-200 border-0">
-        <p class="text-gray-700 leading-relaxed mb-8 text-lg whitespace-pre-line">
-          {{ displayDesc }}
-        </p>
-      </div>
-
-      <div class="flex flex-col md:flex-row gap-4">
-        <a :href="whatsappLink" target="_blank" class="inline-block bg-green-700 hover:bg-green-600 text-white text-lg font-semibold py-3 px-6 rounded-2xl transition-all w-full md:w-auto text-center shadow-md hover:shadow-lg">
-          <Icon name="mdi:whatsapp" />
-          Order via WhatsApp
+    <!-- Mobile Floating Liquid Glass Bottom Bar -->
+    <div
+      v-if="!pending && product"
+      class="md:hidden fixed bottom-3 inset-x-3 z-40 pointer-events-none"
+    >
+      <div
+        class="pointer-events-auto liquid-glass-light rounded-full px-4 py-2.5 flex items-center justify-between gap-3"
+      >
+        <div class="min-w-0 pl-1">
+          <p class="text-[11px] text-stone-600 truncate">
+            {{ selectedVariant ? `${displayName} · ${variantLabel(selectedVariant)}` : displayName }}
+          </p>
+          <p class="text-sm font-bold text-amber-800">{{ formatPrice(activePrice) }}</p>
+        </div>
+        <a
+          :href="whatsappLink"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 bg-green-700 hover:bg-green-600 text-white text-sm font-semibold px-4 py-2.5 rounded-full shrink-0 shadow-sm transition"
+        >
+          <Icon name="mdi:whatsapp" class="w-4 h-4" />
+          <span>WhatsApp</span>
         </a>
-        <button @click="goBack" class="inline-block border border-black text-gray-800 text-lg font-semibold py-3 px-6 rounded-2xl hover:bg-gray-300 transition-all w-full md:w-auto text-center shadow-sm hover:shadow-md">Go Back</button>
       </div>
     </div>
-  </div>
-</main>
 
-<FooProducts />
-
+    <Footer />
   </div>
-</template><script setup>
-import { ref, computed, watchEffect } from 'vue'
+</template>
+
+<script setup>
+import { ref, computed, watchEffect, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, navigateTo, createError, useHead, useFetch } from '#imports'
 
-// ROUTE & LOCALE
+const { t } = useI18n()
 const route = useRoute()
 
 const locale = computed(() =>
@@ -86,27 +279,65 @@ const locale = computed(() =>
 
 const slug = computed(() => route.params.slug)
 
-
-// API ENDPOINT
 const apiUrl = computed(() =>
   locale.value === 'id'
     ? `https://api.sabilajati.com/products/${slug.value}`
     : `https://api.sabilajati.com/products/en/${slug.value}`
 )
 
-// FETCH PRODUCT (SSR SAFE)
 const { data: product, pending, error } = await useFetch(apiUrl)
 
 if (error.value || !product.value || (!product.value.name && !product.value.name_en)) {
   throw createError({ statusCode: 404, statusMessage: 'Product not found' })
 }
 
+const { data: allProductsRes } = await useFetch('https://api.sabilajati.com/products')
+
 const activeImage = ref('')
+const selectedVariant = ref(null)
+const isZoomOpen = ref(false)
+const copied = ref(false)
+
+const variants = computed(() =>
+  Array.isArray(product.value?.variants) ? product.value.variants : []
+)
+
+const activePrice = computed(() =>
+  selectedVariant.value?.price ?? product.value?.price
+)
+
+function variantLabel(variant) {
+  if (!variant) return ''
+  return locale.value === 'id'
+    ? variant.label
+    : variant.label_en || variant.label
+}
+
+function selectVariant(variant) {
+  selectedVariant.value = variant
+  if (variant?.imageURL) {
+    activeImage.value = variant.imageURL
+  }
+}
+
 watchEffect(() => {
-  if (product.value?.imageURL?.length) {
+  if (product.value?.imageURL?.length && !activeImage.value) {
     activeImage.value = product.value.imageURL[0]
   }
+  if (variants.value.length > 0 && !selectedVariant.value) {
+    const firstInStock = variants.value.find((v) => v.inStock !== false) || variants.value[0]
+    selectVariant(firstInStock)
+  }
 })
+
+const handleKeydown = (e) => {
+  if (e.key === 'Escape' && isZoomOpen.value) {
+    isZoomOpen.value = false
+  }
+}
+
+onMounted(() => window.addEventListener('keydown', handleKeydown))
+onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown))
 
 const defaultOgImage = 'https://res.cloudinary.com/doninmxbl/image/upload/kquaxae4iakjge8rlve6.png'
 
@@ -122,8 +353,6 @@ const seoImages = computed(() => {
   return list.map((img) => img.replace('/upload/', '/upload/f_auto,q_auto/'))
 })
 
-
-// MULTI LANGUAGE
 const displayName = computed(() =>
   (locale.value === 'id'
     ? product.value?.name
@@ -144,17 +373,27 @@ const cleanMetaDesc = computed(() => {
     : `${displayName.value} by Sabilajati Mebel Jepara. Quality handcrafted wooden furniture tailored for your space.`
 })
 
+const relatedProducts = computed(() => {
+  const list = allProductsRes.value?.data || []
+  return list
+    .filter((item) => item.slug !== product.value?.slug && item.slug_en !== product.value?.slug_en)
+    .slice(0, 4)
+    .map((item) => ({
+      name: locale.value === 'id' ? item.name : item.name_en || item.name,
+      image: item.imageURL?.[0] || '',
+      slug: locale.value === 'id' ? item.slug : item.slug_en || item.slug,
+      price: item.price
+    }))
+})
 
 // AUTO REDIRECT SLUG (SEO SAFETY)
 watchEffect(() => {
   if (!product.value) return
 
-  // EN page but slug is ID
   if (locale.value === 'en' && product.value.slug_en && slug.value !== product.value.slug_en) {
     navigateTo(`/products/${product.value.slug_en}`, { replace: true })
   }
 
-  // ID page but slug is EN
   if (locale.value === 'id' && product.value.slug && slug.value !== product.value.slug) {
     navigateTo(`/id/products/${product.value.slug}`, { replace: true })
   }
@@ -185,9 +424,9 @@ useHead(() => ({
     { property: 'og:description', content: cleanMetaDesc.value },
     { property: 'og:image', content: seoImage.value },
     { property: 'og:image:alt', content: displayName.value },
-    ...(product.value?.price
+    ...(activePrice.value
       ? [
-          { property: 'product:price:amount', content: String(product.value.price) },
+          { property: 'product:price:amount', content: String(activePrice.value) },
           { property: 'product:price:currency', content: 'IDR' }
         ]
       : []),
@@ -220,47 +459,100 @@ useHead(() => ({
           '@type': 'Brand',
           name: 'Sabilajati Mebel Jepara'
         },
-        offers: {
-          '@type': 'Offer',
-          priceCurrency: 'IDR',
-          ...(product.value?.price ? { price: product.value.price } : {}),
-          availability: 'https://schema.org/InStock',
-          url: canonicalUrl.value,
-          seller: {
-            '@type': 'Organization',
-            name: 'Sabilajati Mebel Jepara'
-          },
-          shippingDetails: {
-            '@type': 'OfferShippingDetails',
-            shippingDestination: {
-              '@type': 'DefinedRegion',
-              addressCountry: 'ID'
-            },
-            deliveryTime: {
-              '@type': 'ShippingDeliveryTime',
-              handlingTime: {
-                '@type': 'QuantitativeValue',
-                minValue: 14,
-                maxValue: 42,
-                unitCode: 'DAY'
-              },
-              transitTime: {
-                '@type': 'QuantitativeValue',
-                minValue: 3,
-                maxValue: 14,
-                unitCode: 'DAY'
-              }
+        offers: variants.value.length > 0
+          ? {
+              '@type': 'AggregateOffer',
+              priceCurrency: 'IDR',
+              lowPrice: Math.min(...variants.value.map((v) => Number(v.price) || 0)),
+              highPrice: Math.max(...variants.value.map((v) => Number(v.price) || 0)),
+              offerCount: variants.value.length,
+              offers: variants.value.map((v) => ({
+                '@type': 'Offer',
+                name: variantLabel(v),
+                ...(v.sku ? { sku: v.sku } : {}),
+                priceCurrency: 'IDR',
+                price: v.price,
+                availability: v.inStock === false
+                  ? 'https://schema.org/OutOfStock'
+                  : 'https://schema.org/InStock',
+                url: canonicalUrl.value,
+                seller: {
+                  '@type': 'Organization',
+                  name: 'Sabilajati Mebel Jepara'
+                },
+                shippingDetails: {
+                  '@type': 'OfferShippingDetails',
+                  shippingDestination: {
+                    '@type': 'DefinedRegion',
+                    addressCountry: 'ID'
+                  },
+                  deliveryTime: {
+                    '@type': 'ShippingDeliveryTime',
+                    handlingTime: {
+                      '@type': 'QuantitativeValue',
+                      minValue: 14,
+                      maxValue: 42,
+                      unitCode: 'DAY'
+                    },
+                    transitTime: {
+                      '@type': 'QuantitativeValue',
+                      minValue: 3,
+                      maxValue: 14,
+                      unitCode: 'DAY'
+                    }
+                  }
+                },
+                hasMerchantReturnPolicy: {
+                  '@type': 'MerchantReturnPolicy',
+                  applicableCountry: 'ID',
+                  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+                  merchantReturnDays: 1,
+                  returnMethod: 'https://schema.org/ReturnByMail',
+                  returnFees: 'https://schema.org/FreeReturn'
+                }
+              }))
             }
-          },
-          hasMerchantReturnPolicy: {
-            '@type': 'MerchantReturnPolicy',
-            applicableCountry: 'ID',
-            returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-            merchantReturnDays: 1,
-            returnMethod: 'https://schema.org/ReturnByMail',
-            returnFees: 'https://schema.org/FreeReturn'
-          }
-        },
+          : {
+              '@type': 'Offer',
+              priceCurrency: 'IDR',
+              ...(product.value?.price ? { price: product.value.price } : {}),
+              availability: 'https://schema.org/InStock',
+              url: canonicalUrl.value,
+              seller: {
+                '@type': 'Organization',
+                name: 'Sabilajati Mebel Jepara'
+              },
+              shippingDetails: {
+                '@type': 'OfferShippingDetails',
+                shippingDestination: {
+                  '@type': 'DefinedRegion',
+                  addressCountry: 'ID'
+                },
+                deliveryTime: {
+                  '@type': 'ShippingDeliveryTime',
+                  handlingTime: {
+                    '@type': 'QuantitativeValue',
+                    minValue: 14,
+                    maxValue: 42,
+                    unitCode: 'DAY'
+                  },
+                  transitTime: {
+                    '@type': 'QuantitativeValue',
+                    minValue: 3,
+                    maxValue: 14,
+                    unitCode: 'DAY'
+                  }
+                }
+              },
+              hasMerchantReturnPolicy: {
+                '@type': 'MerchantReturnPolicy',
+                applicableCountry: 'ID',
+                returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+                merchantReturnDays: 1,
+                returnMethod: 'https://schema.org/ReturnByMail',
+                returnFees: 'https://schema.org/FreeReturn'
+              }
+            },
         ...(product.value?.aggregateRating
           ? { aggregateRating: product.value.aggregateRating }
           : {}),
@@ -299,31 +591,49 @@ useHead(() => ({
   ]
 }))
 
-// =========================
 // HELPERS
-// =========================
 const whatsappLink = computed(() => {
   const phone = '6285225208256'
-
-  const productUrl = canonicalUrl.value +
-    '?utm_source=whatsapp&utm_medium=chat&utm_campaign=product_inquiry'
+  const productUrl =
+    canonicalUrl.value + '?utm_source=whatsapp&utm_medium=chat&utm_campaign=product_inquiry'
+  const chosenVariant = selectedVariant.value
+    ? `\nVarian: ${variantLabel(selectedVariant.value)} (${formatPrice(activePrice.value)})`
+    : ''
+  const chosenVariantEn = selectedVariant.value
+    ? `\nVariant: ${variantLabel(selectedVariant.value)} (${formatPrice(activePrice.value)})`
+    : ''
 
   const text =
     locale.value === 'id'
-      ? `Halo! Saya melihat produk "${displayName.value}" di website Sabilajati Mebel Jepara.\n\nBisakah Anda memberikan informasi lebih lanjut?\n\nBerikut link produknya:\n${productUrl}`
-      : `Hi! I saw your product "${displayName.value}" on the Sabilajati Mebel Jepara website.\n\nCould you please tell me more about it?\n\nHere’s the product link:\n${productUrl}`
+      ? `Halo! Saya melihat produk "${displayName.value}" di website Sabilajati Mebel Jepara.${chosenVariant}\n\nBisakah Anda memberikan informasi lebih lanjut?\n\nBerikut link produknya:\n${productUrl}`
+      : `Hi! I saw your product "${displayName.value}" on the Sabilajati Mebel Jepara website.${chosenVariantEn}\n\nCould you please tell me more about it?\n\nHere’s the product link:\n${productUrl}`
 
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
 })
 
-function goBack () {
+async function copyProductLink() {
+  if (typeof navigator !== 'undefined' && navigator.clipboard) {
+    await navigator.clipboard.writeText(canonicalUrl.value)
+    copied.value = true
+    setTimeout(() => {
+      copied.value = false
+    }, 2000)
+  }
+}
+
+function goBack() {
   history.length > 1 ? history.back() : navigateTo('/products')
 }
 
 const { toWebP } = useCloudinary()
 
-function formatPrice (price) {
-  if (!price) return 'Price: Contact us'
-  return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(price)
+function formatPrice(price) {
+  const numeric = Number(price)
+  if (!numeric || Number.isNaN(numeric)) return t('products.contactPrice')
+  return new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    maximumFractionDigits: 0
+  }).format(numeric)
 }
 </script>

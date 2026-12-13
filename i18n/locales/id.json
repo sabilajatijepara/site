@@ -88,6 +88,29 @@
     "quickLinks": "Tautan Cepat",
     "contactUs": "Hubungi Kami"
   },
+  "products": {
+    "searchPlaceholder": "Cari furnitur...",
+    "allCategories": "Semua Produk",
+    "sortFeatured": "Unggulan",
+    "sortPriceAsc": "Harga: Terendah",
+    "sortPriceDesc": "Harga: Tertinggi",
+    "showing": "Menampilkan {shown} dari {total} produk",
+    "noResults": "Tidak ada produk yang sesuai pencarian.",
+    "contactPrice": "Hubungi untuk harga",
+    "madeToOrder": "Made to Order · 2–6 Minggu · Bisa Custom",
+    "shippingNote": "Belum termasuk ongkir · Pengiriman dari Jepara",
+    "specMaterial": "Kayu Jati & Pilihan",
+    "specCustom": "Custom Ukuran & Finishing",
+    "specProduction": "Produksi 2–6 Minggu",
+    "specWarranty": "Klaim Kerusakan 24 Jam",
+    "copyLink": "Salin Link",
+    "copied": "Tersalin!",
+    "goBack": "Kembali",
+    "relatedTitle": "Produk Lainnya",
+    "selectVariant": "Pilih Varian",
+    "outOfStock": "Stok habis",
+    "startingFrom": "Mulai {price}"
+  },
   "faqs": [
     {
       "question": "Apa saja jenis furniture yang tersedia?",
@@ -163,5 +186,88 @@
         "a": "Anda dapat menghubungi kami melalui WhatsApp, Instagram, atau halaman Contact di website."
       }
     ]
+  },
+  "about": {
+    "badge": "Kerajinan Kayu Jepara · Est. 2021",
+    "heroTitle": "Dibuat dengan Hati, Terinspirasi Tradisi",
+    "heroSubtitle": "Furnitur yang membawa jiwa kerajinan Jepara ke dalam ruang Anda.",
+    "storyLabel": "Warisan Kami",
+    "storyTitle": "Cerita Kami",
+    "storyP1": "Selamat datang di CV Sabilajati Mebel Jepara, tempat keindahan abadi kerajinan kayu Indonesia bertemu dengan gaya hidup modern. Meski perusahaan kami resmi terdaftar pada 2021, akar kami jauh lebih dalam—tumbuh dari tradisi pertukangan Jepara yang terkenal di dunia.",
+    "storyP2": "Kami memproduksi beragam produk kayu: gazebo elegan, furnitur kafe yang hangat, furnitur sekolah yang kokoh, rumah kayu tradisional, hingga pesanan custom untuk hunian pribadi. Kami menggunakan kayu jati, mahoni, dan glugu sesuai karakter tiap proyek.",
+    "stats": {
+      "products": "Produk terkirim dengan komitmen kualitas dan desain yang tak lekang waktu.",
+      "projects": "Proyek selesai dengan presisi, ketelitian, dan tujuan yang jelas.",
+      "clients": "Klien puas yang mempercayakan kebutuhan ruang mereka kepada kami.",
+      "years": "Tahun pengalaman membangun kepercayaan dan kemitraan jangka panjang."
+    },
+    "soulLabel": "Keahlian Lokal",
+    "soulTitle": "Jiwa Jepara",
+    "soulDesc": "Selama berabad-abad, Jepara menjadi jantung kerajinan kayu jati Indonesia. Di Sabilajati, banyak perajin kami belajar langsung dari orang tua dan kakek mereka. Setiap karya dibentuk dengan tangan—menyimpan jejak kesabaran dan keahlian yang unik.",
+    "valuesLabel": "Filosofi Kami",
+    "valuesTitle": "Nilai yang Kami Pegang",
+    "values": {
+      "craftTitle": "Keahlian Tangan",
+      "craftDesc": "Dikerjakan langsung oleh perajin berpengalaman asal Jepara.",
+      "materialTitle": "Material Asli",
+      "materialDesc": "Kayu jati, mahoni, dan glugu pilihan yang kuat dan bernilai estetika.",
+      "durabilityTitle": "Tahan Lama",
+      "durabilityDesc": "Dirancang untuk menemani keluarga dan bisnis selama bertahun-tahun.",
+      "globalTitle": "Visi Global",
+      "globalDesc": "Membawa karya seni Jepara ke seluruh Indonesia hingga pasar dunia."
+    },
+    "quote": "Setiap gazebo, kursi, dan lemari membawa sebagian dari jiwa kami. Saat Anda menghadirkan furnitur kami di ruang Anda, Anda bukan sekadar membeli kayu—tetapi ikut menjaga tradisi tetap hidup.",
+    "ctaLabel": "Jelajahi Sabilajati",
+    "ctaTitle": "Siap Mewujudkan Ruang Impian?",
+    "ctaDesc": "Lihat katalog produk kami, konsultasikan kebutuhan custom dengan tim kami, atau unduh profil perusahaan.",
+    "ctaCatalog": "Lihat Katalog",
+    "ctaConsult": "Konsultasi",
+    "ctaProfile": "Company Profile (PDF)"
+  },
+  "howWeWork": {
+    "badge": "Proses Kami",
+    "heroTitle": "Cara Kami Bekerja",
+    "heroSubtitle": "Dari kayu mentah hingga furnitur abadi, inilah perjalanan yang kami jalani dengan penuh ketelitian.",
+    "steps": {
+      "s1Title": "Dari Hutan",
+      "s1Desc": "Di hutan Jawa, setiap batang kayu menyimpan cerita. Perjalanan kami dimulai dari kayu jati, mahoni, dan glugu pilihan—bukan hanya karena kekuatannya, tetapi juga keindahan serat alaminya yang unik.",
+      "s2Title": "Di Workshop",
+      "s2Desc": "Setibanya di workshop kami, kayu disambut tangan-tangan terampil lintas generasi. Tukang kayu, pengukir, dan tim finishing bekerja selaras memadukan tradisi dengan inovasi modern untuk menciptakan bentuk yang hangat dan berkarakter.",
+      "s3Title": "Sentuhan Finishing",
+      "s3Desc": "Finishing bukan sekadar memoles, melainkan menyingkap karakter kayu. Dengan penuh kesabaran, kami menghidupkan serat kayu dengan minyak pelindung, menghaluskan permukaan, dan menjaga ketahanannya untuk bertahun-tahun.",
+      "s4Title": "Sebuah Karya Selesai",
+      "s4Desc": "Yang keluar dari workshop kami bukan produk massal. Ini adalah warisan keterampilan Jawa yang dibentuk sentuhan manusia, siap dikirim ke berbagai daerah hingga lintas negara, dan tahan lintas generasi."
+    },
+    "navWhoWeAre": "Tentang Kami",
+    "navWhoWeAreSub": "Cerita & warisan kami",
+    "navProjects": "Proyek",
+    "navProjectsSub": "Lihat karya selesai"
+  },
+  "projectsPage": {
+    "badge": "Karya Pilihan",
+    "title": "Proyek Kami",
+    "subtitle": "Berikut beberapa proyek terbaru kami berbahan kayu jati, mahoni, dan glugu. Setiap karya mencerminkan kualitas pengerjaan dan dedikasi kami terhadap desain abadi.",
+    "empty": "Belum ada proyek untuk ditampilkan.",
+    "andMore": "Dan masih banyak proyek custom lainnya dari Jepara.",
+    "ctaConsult": "Mulai Proyek Custom",
+    "close": "Tutup pratinjau",
+    "prev": "Gambar sebelumnya",
+    "next": "Gambar berikutnya"
+  },
+  "contacts": {
+    "badge": "Showroom & Workshop",
+    "title": "Hubungi Kami",
+    "subtitle": "Konsultasikan furnitur custom, minta penawaran harga, atau jadwalkan kunjungan ke workshop kami di Jepara.",
+    "chatCardTitle": "Hubungi Tim Kami",
+    "chatCardDesc": "Tim kami biasanya merespons dalam beberapa jam pada hari kerja.",
+    "whatsappBtn": "Chat via WhatsApp",
+    "phoneLabel": "Telepon / WhatsApp",
+    "emailLabel": "Email",
+    "addressLabel": "Alamat Workshop",
+    "addressValue": "Jl. Raya Jepara - Bangsri KM 7, Jepara, Jawa Tengah 59452",
+    "faqTitle": "Butuh Jawaban Cepat?",
+    "faqDesc": "Cek halaman FAQ untuk info waktu produksi, pesanan custom, pengiriman, dan klaim garansi.",
+    "mapTitle": "Workshop Sabilajati",
+    "openMaps": "Buka di Google Maps"
   }
 }
