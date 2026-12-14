@@ -62,7 +62,7 @@
   </div>
 </template>
 <script setup>
-const { data: response, pending, error } = await useFetch('https://api.sabilajati.com/products')
+const { data: response, pending, error } = await useFetch('/api/catalog/products')
 
 const { locale } = useI18n()
 const { toWebP } = useCloudinary()

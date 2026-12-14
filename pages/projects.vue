@@ -138,7 +138,7 @@
 import { ref, onMounted, onBeforeUnmount } from "vue";
 const { t, locale } = useI18n();
 
-const { data: projects } = await useFetch("https://api.sabilajati.com/projects");
+const { data: projects } = await useFetch("/api/catalog/projects");
 
 const lightboxIndex = ref(null);
 

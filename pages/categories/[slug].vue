@@ -204,7 +204,7 @@ const titleProducts = computed(() => {
   return category.value ? `${categoryName.value} Products` : 'All Products'
 })
 
-const { data: categoryData, pending, error } = await useFetch(`https://api.sabilajati.com/categories/${slug}`)
+const { data: categoryData, pending, error } = await useFetch(`/api/catalog/categories/${slug}`)
 
 if (error.value || !categoryData.value?.products?.length) {
   throw createError({ statusCode: 404, statusMessage: 'Category not found' })

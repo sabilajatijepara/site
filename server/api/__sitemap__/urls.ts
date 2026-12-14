@@ -1,4 +1,5 @@
 import { defineSitemapEventHandler } from '#imports'
+import { fetchCachedApi } from '../../utils/api-cache'
 
 const CATEGORY_SLUGS = [
   'home-living',
@@ -35,7 +36,7 @@ export default defineSitemapEventHandler(async () => {
 
   let productUrls: any[] = []
   try {
-    const res: any = await $fetch('https://api.sabilajati.com/products', { timeout: 10000 })
+    const { data: res }: any = await fetchCachedApi('products')
     const products = res?.data || []
 
     productUrls = products.flatMap((product: any) => {

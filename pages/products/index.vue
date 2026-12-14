@@ -179,7 +179,7 @@ import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 
 const { locale } = useI18n()
 
-const { data: response, pending, error } = await useFetch('https://api.sabilajati.com/products')
+const { data: response, pending, error } = await useFetch('/api/catalog/products')
 
 const searchQuery = ref('')
 const sortBy = ref('featured')

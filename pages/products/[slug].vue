@@ -281,8 +281,8 @@ const slug = computed(() => route.params.slug)
 
 const apiUrl = computed(() =>
   locale.value === 'id'
-    ? `https://api.sabilajati.com/products/${slug.value}`
-    : `https://api.sabilajati.com/products/en/${slug.value}`
+    ? `/api/catalog/products/${slug.value}`
+    : `/api/catalog/products/en/${slug.value}`
 )
 
 const { data: product, pending, error } = await useFetch(apiUrl)
@@ -291,7 +291,7 @@ if (error.value || !product.value || (!product.value.name && !product.value.name
   throw createError({ statusCode: 404, statusMessage: 'Product not found' })
 }
 
-const { data: allProductsRes } = await useFetch('https://api.sabilajati.com/products')
+const { data: allProductsRes } = await useFetch('/api/catalog/products')
 
 const activeImage = ref('')
 const selectedVariant = ref(null)

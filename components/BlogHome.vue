@@ -1,5 +1,5 @@
 <script setup>
-const { data: blogPosts, error, pending: isLoading } = await useFetch('https://api.sabilajati.com/blog')
+const { data: blogPosts, error, pending: isLoading } = await useFetch('/api/catalog/blog')
 
 function formatDate(dateStr) {
   try {

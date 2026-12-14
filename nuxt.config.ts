@@ -24,6 +24,14 @@ export default defineNuxtConfig({
     '/categories/Cafe': { redirect: '/categories/cafe-resto' },
     '/contact': { redirect: '/contacts' },
     '/blog': { redirect: 'https://blog.sabilajati.com' },
+    '/products': { swr: 1800 },
+    '/products/**': { swr: 1800 },
+    '/categories/**': { swr: 1800 },
+    '/id/products': { swr: 1800 },
+    '/id/products/**': { swr: 1800 },
+    '/id/categories/**': { swr: 1800 },
+    '/projects': { swr: 1800 },
+    '/id/projects': { swr: 1800 },
   },
   
   robots: {
