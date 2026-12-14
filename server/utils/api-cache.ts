@@ -7,7 +7,7 @@ interface CacheRecord<T = unknown> {
 
 const TTL_MS = 15 * 60 * 1000; // 15 minutes
 const UPSTREAM_BASE = "https://api.sabilajati.com";
-const UPSTREAM_TIMEOUT_MS = 12_000;
+const UPSTREAM_TIMEOUT_MS = 4_500;
 
 const memoryCache = new Map<string, CacheRecord>();
 
