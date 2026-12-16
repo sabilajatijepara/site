@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
   const { data, cacheStatus } = await fetchCachedApi(path);
 
   setHeader(event, "X-Catalog-Cache", cacheStatus);
-  setHeader(event, "Cache-Control", "public, max-age=300, s-maxage=900, stale-while-revalidate=86400");
+  setHeader(event, "Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=86400");
 
   return data;
 });

@@ -5,7 +5,7 @@ interface CacheRecord<T = unknown> {
   updatedAt: number;
 }
 
-const TTL_MS = 15 * 60 * 1000; // 15 minutes
+const TTL_MS = 5 * 60 * 1000; // 5 minutes
 const UPSTREAM_BASE = "https://api.sabilajati.com";
 const UPSTREAM_TIMEOUT_MS = 4_500;
 
@@ -100,4 +100,25 @@ export async function fetchCachedApi<T = unknown>(
 
     throw error;
   }
+}
+
+export async function invalidateApiCache(prefix?: string): Promise<number> {
+  let cleared = 0;
+  for (const key of Array.from(memoryCache.keys())) {
+    if (!prefix || key.startsWith(prefix)) {
+      memoryCache.delete(key);
+      cleared += 1;
+    }
+  }
+
+  try {
+    const storage = useStorage("cache");
+    const keys = await storage.getKeys(`sbjati:${prefix || ""}`);
+    await Promise.all(keys.map((key) => storage.removeItem(key)));
+    cleared += keys.length;
+  } catch {
+    // Ignore storage errors
+  }
+
+  return cleared;
 }

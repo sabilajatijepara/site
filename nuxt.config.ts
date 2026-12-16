@@ -1,7 +1,15 @@
+const catalogIsrRule = process.env.NUXT_ISR_BYPASS_TOKEN
+  ? { isr: { expiration: 300, bypassToken: process.env.NUXT_ISR_BYPASS_TOKEN } }
+  : { isr: 300 };
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
+  runtimeConfig: {
+    revalidateToken: process.env.NUXT_REVALIDATE_TOKEN || '',
+    isrBypassToken: process.env.NUXT_ISR_BYPASS_TOKEN || '',
+  },
   modules: [
     '@nuxtjs/tailwindcss',
     '@nuxtjs/google-fonts',
@@ -24,14 +32,14 @@ export default defineNuxtConfig({
     '/categories/Cafe': { redirect: '/categories/cafe-resto' },
     '/contact': { redirect: '/contacts' },
     '/blog': { redirect: 'https://blog.sabilajati.com' },
-    '/products': { swr: 1800 },
-    '/products/**': { swr: 1800 },
-    '/categories/**': { swr: 1800 },
-    '/id/products': { swr: 1800 },
-    '/id/products/**': { swr: 1800 },
-    '/id/categories/**': { swr: 1800 },
-    '/projects': { swr: 1800 },
-    '/id/projects': { swr: 1800 },
+    '/products': catalogIsrRule,
+    '/products/**': catalogIsrRule,
+    '/categories/**': catalogIsrRule,
+    '/id/products': catalogIsrRule,
+    '/id/products/**': catalogIsrRule,
+    '/id/categories/**': catalogIsrRule,
+    '/projects': catalogIsrRule,
+    '/id/projects': catalogIsrRule,
   },
   
   robots: {
