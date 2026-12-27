@@ -84,7 +84,7 @@ export default defineNuxtConfig({
   
   sitemap: {
     hostname: 'https://sabilajati.com',
-    name: "Sabilajati",
+    name: "Sabilajati Mebel Jepara",
     gzip: true,
     xslTips: false,
     xslColumns: [

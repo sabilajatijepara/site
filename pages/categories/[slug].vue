@@ -280,8 +280,8 @@ useHead(() => {
 
   return {
     title: category.value
-      ? `${category.value.name} — Sabila Jati Furniture`
-      : 'Furniture Collections — Sabila Jati',
+      ? `${category.value.name} — Sabilajati Mebel Jepara`
+      : 'Furniture Collections — Sabilajati Mebel Jepara',
     meta: [
       {
         name: 'description',
@@ -290,7 +290,12 @@ useHead(() => {
           : 'Explore our collection of stylish and durable furniture for every space.',
       },
       { property: 'og:type', content: 'website' },
-      { property: 'og:title', content: category.value ? category.value.name : 'Furniture Collections' },
+      {
+        property: 'og:title',
+        content: category.value
+          ? `${category.value.name} — Sabilajati Mebel Jepara`
+          : 'Furniture Collections — Sabilajati Mebel Jepara',
+      },
       { property: 'og:description', content: category.value ? category.value.desc : 'Premium furniture crafted for every lifestyle.' },
       { property: 'og:image', content: category.value?.image },
       { property: 'og:url', content: currentUrl },
