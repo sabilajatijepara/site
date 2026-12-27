@@ -9,6 +9,12 @@
           <NuxtLinkLocale to="/" class="hover:text-stone-900 transition">{{ $t('Home') }}</NuxtLinkLocale>
           <span>/</span>
           <NuxtLinkLocale to="/products" class="hover:text-stone-900 transition">{{ locale === 'id' ? 'Produk' : 'Products' }}</NuxtLinkLocale>
+          <template v-if="primaryCategory">
+            <span>/</span>
+            <NuxtLinkLocale :to="primaryCategory.link" class="hover:text-stone-900 transition">
+              {{ primaryCategory.label }}
+            </NuxtLinkLocale>
+          </template>
           <span>/</span>
           <span class="text-stone-900 font-medium truncate max-w-[220px] sm:max-w-md">{{ displayName }}</span>
         </nav>
@@ -79,6 +85,22 @@
               <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 leading-tight tracking-tight">
                 {{ displayName }}
               </h1>
+
+              <!-- Categories -->
+              <div v-if="productCategories.length" class="flex flex-wrap items-center gap-2 mt-3">
+                <span class="text-xs font-medium text-stone-500 mr-0.5">
+                  {{ locale === 'id' ? 'Kategori:' : 'Category:' }}
+                </span>
+                <NuxtLinkLocale
+                  v-for="cat in productCategories"
+                  :key="cat.link"
+                  :to="cat.link"
+                  class="inline-flex items-center gap-1.5 text-xs font-medium text-stone-700 bg-white border border-stone-200 hover:border-amber-700 hover:text-amber-800 hover:bg-amber-50/70 px-3 py-1 rounded-full transition-colors"
+                >
+                  <Icon name="heroicons:tag" class="w-3.5 h-3.5 text-amber-700/80" />
+                  <span>{{ cat.label }}</span>
+                </NuxtLinkLocale>
+              </div>
 
               <div class="mt-3">
                 <p class="text-2xl sm:text-3xl font-bold text-amber-800">
@@ -271,7 +293,32 @@ import { ref, computed, watchEffect, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, navigateTo, createError, useHead, useFetch } from '#imports'
 
 const { t } = useI18n()
+const { categories: knownCategories } = useCategories()
 const route = useRoute()
+
+const categoryAliasMap = {
+  rumah: '/categories/home-living',
+  'home living': '/categories/home-living',
+  'cafe & resto': '/categories/cafe-resto',
+  cafe: '/categories/cafe-resto',
+  structures: '/categories/structures',
+  structure: '/categories/structures',
+  institutions: '/categories/institutions',
+  sekolah: '/categories/institutions',
+  meja: '/categories/meja',
+  tables: '/categories/meja',
+  kursi: '/categories/kursi',
+  chairs: '/categories/kursi',
+}
+
+function slugifyCategory(raw) {
+  return String(raw || '')
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+}
 
 const locale = computed(() =>
   route.path.startsWith('/id') ? 'id' : 'en'
@@ -372,6 +419,41 @@ const cleanMetaDesc = computed(() => {
     ? `${displayName.value} dari Sabilajati Mebel Jepara. Furnitur kayu jati berkualitas dan custom sesuai kebutuhan Anda.`
     : `${displayName.value} by Sabilajati Mebel Jepara. Quality handcrafted wooden furniture tailored for your space.`
 })
+
+const productCategories = computed(() => {
+  const rawList = Array.isArray(product.value?.categories) ? product.value.categories : []
+  const seen = new Set()
+  const result = []
+
+  for (const raw of rawList) {
+    const key = String(raw || '').trim().toLowerCase()
+    if (!key) continue
+
+    const mappedLink = categoryAliasMap[key]
+    const matched = mappedLink
+      ? knownCategories.find((c) => c.link === mappedLink)
+      : knownCategories.find(
+          (c) =>
+            c.name.toLowerCase() === key ||
+            c.name_id.toLowerCase() === key ||
+            c.link.endsWith(`/${slugifyCategory(raw)}`)
+        )
+
+    const link = matched ? matched.link : `/categories/${slugifyCategory(raw)}`
+    if (seen.has(link)) continue
+    seen.add(link)
+
+    const label = matched
+      ? (locale.value === 'id' ? matched.name_id : matched.name)
+      : String(raw).trim()
+
+    result.push({ label, link })
+  }
+
+  return result
+})
+
+const primaryCategory = computed(() => productCategories.value[0] || null)
 
 const relatedProducts = computed(() => {
   const list = allProductsRes.value?.data || []
@@ -579,9 +661,21 @@ useHead(() => ({
             name: locale.value === 'id' ? 'Produk' : 'Products',
             item: locale.value === 'id' ? `${baseUrl}/id/products` : `${baseUrl}/products`
           },
+          ...(primaryCategory.value
+            ? [
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: primaryCategory.value.label,
+                  item: locale.value === 'id'
+                    ? `${baseUrl}/id${primaryCategory.value.link}`
+                    : `${baseUrl}${primaryCategory.value.link}`
+                }
+              ]
+            : []),
           {
             '@type': 'ListItem',
-            position: 3,
+            position: primaryCategory.value ? 4 : 3,
             name: displayName.value,
             item: canonicalUrl.value
           }
