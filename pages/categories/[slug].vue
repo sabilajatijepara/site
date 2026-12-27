@@ -187,11 +187,24 @@ const slug = route.params.slug
 
 const category = computed(() => categories.find((c) => c.link.endsWith(String(slug))))
 
-const categoryName = computed(() =>
-  category.value
+const { data: categoryData, pending, error } = await useFetch(`/api/catalog/categories/${slug}`)
+
+if (error.value || !categoryData.value?.products?.length) {
+  throw createError({ statusCode: 404, statusMessage: 'Category not found' })
+}
+
+const apiCategory = computed(() => categoryData.value?.category || null)
+
+const categoryName = computed(() => {
+  if (apiCategory.value) {
+    return locale.value === 'id'
+      ? (apiCategory.value.name || apiCategory.value.name_en)
+      : (apiCategory.value.name_en || apiCategory.value.name)
+  }
+  return category.value
     ? (locale.value === 'id' ? category.value.name_id : category.value.name)
     : 'All Products'
-)
+})
 
 const categoryDesc = computed(() =>
   category.value
@@ -201,14 +214,8 @@ const categoryDesc = computed(() =>
 
 const titleProducts = computed(() => {
   if (!slug) return 'ALL PRODUCTS'
-  return category.value ? `${categoryName.value} Products` : 'All Products'
+  return (apiCategory.value || category.value) ? `${categoryName.value} Products` : 'All Products'
 })
-
-const { data: categoryData, pending, error } = await useFetch(`/api/catalog/categories/${slug}`)
-
-if (error.value || !categoryData.value?.products?.length) {
-  throw createError({ statusCode: 404, statusMessage: 'Category not found' })
-}
 
 const searchQuery = ref('')
 const sortBy = ref('featured')
@@ -275,37 +282,40 @@ const loadMore = async () => {
 
 useHead(() => {
   const baseUrl = 'https://sabilajati.com'
-  const currentUrl =
-    locale.value === 'id' ? `${baseUrl}/id/categories/${slug}` : `${baseUrl}/categories/${slug}`
+  const idSlug = apiCategory.value?.slug || String(slug)
+  const enSlug = apiCategory.value?.slug_en || apiCategory.value?.slug || String(slug)
+  const idUrl = `${baseUrl}/id/categories/${idSlug}`
+  const enUrl = `${baseUrl}/categories/${enSlug}`
+  const currentUrl = locale.value === 'id' ? idUrl : enUrl
+
+  const resolvedTitle = (apiCategory.value || category.value)
+    ? `${categoryName.value} — Sabilajati Mebel Jepara`
+    : 'Furniture Collections — Sabilajati Mebel Jepara'
 
   return {
-    title: category.value
-      ? `${category.value.name} — Sabilajati Mebel Jepara`
-      : 'Furniture Collections — Sabilajati Mebel Jepara',
+    title: resolvedTitle,
     meta: [
       {
         name: 'description',
-        content: category.value
-          ? category.value.desc
+        content: (apiCategory.value || category.value)
+          ? categoryDesc.value
           : 'Explore our collection of stylish and durable furniture for every space.',
       },
       { property: 'og:type', content: 'website' },
       {
         property: 'og:title',
-        content: category.value
-          ? `${category.value.name} — Sabilajati Mebel Jepara`
-          : 'Furniture Collections — Sabilajati Mebel Jepara',
+        content: resolvedTitle,
       },
-      { property: 'og:description', content: category.value ? category.value.desc : 'Premium furniture crafted for every lifestyle.' },
+      { property: 'og:description', content: (apiCategory.value || category.value) ? categoryDesc.value : 'Premium furniture crafted for every lifestyle.' },
       { property: 'og:image', content: category.value?.image },
       { property: 'og:url', content: currentUrl },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
     link: [
       { rel: 'canonical', href: currentUrl },
-      { rel: 'alternate', hreflang: 'en', href: `${baseUrl}/categories/${slug}` },
-      { rel: 'alternate', hreflang: 'id', href: `${baseUrl}/id/categories/${slug}` },
-      { rel: 'alternate', hreflang: 'x-default', href: `${baseUrl}/categories/${slug}` },
+      { rel: 'alternate', hreflang: 'en', href: enUrl },
+      { rel: 'alternate', hreflang: 'id', href: idUrl },
+      { rel: 'alternate', hreflang: 'x-default', href: enUrl },
     ],
     script: [
       {
@@ -317,13 +327,13 @@ useHead(() => {
             {
               '@type': 'ListItem',
               position: 1,
-              name: 'Home',
-              item: baseUrl
+              name: locale.value === 'id' ? 'Beranda' : 'Home',
+              item: locale.value === 'id' ? `${baseUrl}/id` : baseUrl
             },
             {
               '@type': 'ListItem',
               position: 2,
-              name: category.value?.name || 'Furniture Category',
+              name: (apiCategory.value || category.value) ? categoryName.value : 'Furniture Category',
               item: currentUrl
             }
           ]
@@ -334,8 +344,8 @@ useHead(() => {
         innerHTML: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
-          name: category.value?.name || 'Furniture Collections',
-          description: category.value?.desc || 'Explore our selection of handcrafted furniture.',
+          name: (apiCategory.value || category.value) ? categoryName.value : 'Furniture Collections',
+          description: (apiCategory.value || category.value) ? categoryDesc.value : 'Explore our selection of handcrafted furniture.',
           url: currentUrl,
           mainEntity: {
             '@type': 'ItemList',

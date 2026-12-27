@@ -421,6 +421,32 @@ const cleanMetaDesc = computed(() => {
 })
 
 const productCategories = computed(() => {
+  const apiDetails = Array.isArray(product.value?.categoryDetails)
+    ? product.value.categoryDetails
+    : []
+
+  if (apiDetails.length) {
+    const seen = new Set()
+    const result = []
+
+    for (const cat of apiDetails) {
+      const slugVal = locale.value === 'id'
+        ? (cat.slug || cat.slug_en)
+        : (cat.slug_en || cat.slug)
+      const labelVal = locale.value === 'id'
+        ? (cat.name || cat.name_en)
+        : (cat.name_en || cat.name)
+      if (!slugVal || !labelVal) continue
+
+      const link = `/categories/${slugVal}`
+      if (seen.has(link)) continue
+      seen.add(link)
+      result.push({ label: labelVal, link })
+    }
+
+    if (result.length) return result
+  }
+
   const rawList = Array.isArray(product.value?.categories) ? product.value.categories : []
   const seen = new Set()
   const result = []

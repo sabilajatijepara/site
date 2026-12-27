@@ -11,28 +11,73 @@ const CATEGORY_SLUGS = [
 ]
 
 export default defineSitemapEventHandler(async () => {
-  const categoryUrls = CATEGORY_SLUGS.flatMap((slug) => [
-    {
-      loc: `/categories/${slug}`,
-      _sitemap: 'en-US',
-      changefreq: 'weekly',
-      priority: 0.8,
-      alternatives: [
-        { hreflang: 'id-ID', href: `https://sabilajati.com/id/categories/${slug}` },
-        { hreflang: 'x-default', href: `https://sabilajati.com/categories/${slug}` },
-      ],
-    },
-    {
-      loc: `/id/categories/${slug}`,
-      _sitemap: 'id-ID',
-      changefreq: 'weekly',
-      priority: 0.8,
-      alternatives: [
-        { hreflang: 'en-US', href: `https://sabilajati.com/categories/${slug}` },
-        { hreflang: 'x-default', href: `https://sabilajati.com/categories/${slug}` },
-      ],
-    },
-  ])
+  let categoryUrls: any[] = []
+  try {
+    const { data: catRes }: any = await fetchCachedApi('categories')
+    const categories = Array.isArray(catRes) ? catRes : []
+
+    if (categories.length) {
+      const seen = new Set<string>()
+      categoryUrls = categories.flatMap((cat: any) => {
+        const idSlug = cat.slug || cat.slug_en
+        const enSlug = cat.slug_en || cat.slug
+        if (!idSlug || !enSlug) return []
+        const dedupeKey = `${enSlug}|${idSlug}`
+        if (seen.has(dedupeKey)) return []
+        seen.add(dedupeKey)
+
+        return [
+          {
+            loc: `/categories/${enSlug}`,
+            _sitemap: 'en-US',
+            changefreq: 'weekly',
+            priority: 0.8,
+            alternatives: [
+              { hreflang: 'id-ID', href: `https://sabilajati.com/id/categories/${idSlug}` },
+              { hreflang: 'x-default', href: `https://sabilajati.com/categories/${enSlug}` },
+            ],
+          },
+          {
+            loc: `/id/categories/${idSlug}`,
+            _sitemap: 'id-ID',
+            changefreq: 'weekly',
+            priority: 0.8,
+            alternatives: [
+              { hreflang: 'en-US', href: `https://sabilajati.com/categories/${enSlug}` },
+              { hreflang: 'x-default', href: `https://sabilajati.com/categories/${enSlug}` },
+            ],
+          },
+        ]
+      })
+    }
+  } catch (err) {
+    console.error('[sitemap] Failed to fetch categories:', err)
+  }
+
+  if (!categoryUrls.length) {
+    categoryUrls = CATEGORY_SLUGS.flatMap((slug) => [
+      {
+        loc: `/categories/${slug}`,
+        _sitemap: 'en-US',
+        changefreq: 'weekly',
+        priority: 0.8,
+        alternatives: [
+          { hreflang: 'id-ID', href: `https://sabilajati.com/id/categories/${slug}` },
+          { hreflang: 'x-default', href: `https://sabilajati.com/categories/${slug}` },
+        ],
+      },
+      {
+        loc: `/id/categories/${slug}`,
+        _sitemap: 'id-ID',
+        changefreq: 'weekly',
+        priority: 0.8,
+        alternatives: [
+          { hreflang: 'en-US', href: `https://sabilajati.com/categories/${slug}` },
+          { hreflang: 'x-default', href: `https://sabilajati.com/categories/${slug}` },
+        ],
+      },
+    ])
+  }
 
   let productUrls: any[] = []
   try {
