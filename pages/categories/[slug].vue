@@ -185,7 +185,13 @@ const { categories } = useCategories()
 const route = useRoute()
 const slug = route.params.slug
 
-const category = computed(() => categories.find((c) => c.link.endsWith(String(slug))))
+const category = computed(() =>
+  categories.find((c) =>
+    c.link_en.endsWith(`/${String(slug)}`) ||
+    c.link_id.endsWith(`/${String(slug)}`) ||
+    c.link.endsWith(`/${String(slug)}`)
+  )
+)
 
 const { data: categoryData, pending, error } = await useFetch(`/api/catalog/categories/${slug}`)
 

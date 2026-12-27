@@ -5,9 +5,9 @@
       <NuxtLinkLocale
         v-for="(category, i) in categories"
         :key="i"
-        :to="category.link"
+        :to="categoryLink(category, locale)"
         class="group relative flex items-center gap-3 p-3 sm:p-4 rounded-2xl border transition-all duration-200 bg-white"
-        :class="isActive(category.link)
+        :class="isActive(category)
           ? 'border-amber-700 ring-1 ring-amber-700 shadow-sm bg-amber-50/40'
           : 'border-stone-200 hover:border-stone-300 hover:shadow-sm'"
       >
@@ -40,10 +40,13 @@ const props = defineProps<{
 }>()
 
 const { locale } = useI18n()
-const { categories } = useCategories()
+const { categories, categoryLink } = useCategories()
 
-function isActive(link: string) {
+function isActive(category: { link: string; link_en: string; link_id: string }) {
   if (!props.activeSlug) return false
-  return link.endsWith(`/${props.activeSlug}`)
+  return (
+    category.link_en.endsWith(`/${props.activeSlug}`) ||
+    category.link_id.endsWith(`/${props.activeSlug}`)
+  )
 }
 </script>

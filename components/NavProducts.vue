@@ -54,10 +54,10 @@
                 <NuxtLinkLocale
                   v-for="cat in categories"
                   :key="cat.link"
-                  :to="cat.link"
+                  :to="categoryLink(cat, locale)"
                   @click="isCategoryOpen = false"
                   class="flex items-center gap-3 p-2 rounded-xl hover:bg-white/70 transition"
-                  :class="route.path.endsWith(cat.link) ? 'bg-white/80 font-semibold text-amber-900' : ''"
+                  :class="route.path.endsWith(categoryLink(cat, locale)) ? 'bg-white/80 font-semibold text-amber-900' : ''"
                 >
                   <div
                     class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 p-1 overflow-hidden"
@@ -185,10 +185,10 @@
               <NuxtLinkLocale
                 v-for="cat in categories"
                 :key="cat.link"
-                :to="cat.link"
+                :to="categoryLink(cat, locale)"
                 @click="toggleMenu"
                 class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-white/80 border border-stone-200/80 hover:border-amber-700 transition"
-                :class="route.path.endsWith(cat.link) ? 'border-amber-700 bg-amber-50/70 font-semibold' : ''"
+                :class="route.path.endsWith(categoryLink(cat, locale)) ? 'border-amber-700 bg-amber-50/70 font-semibold' : ''"
               >
                 <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 p-1" :class="cat.color">
                   <img :src="cat.image" :alt="locale === 'id' ? cat.name_id : cat.name" class="w-full h-full object-contain rounded" />
@@ -244,7 +244,7 @@ import { useRoute } from 'vue-router'
 const { locale } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
 const route = useRoute()
-const { categories } = useCategories()
+const { categories, categoryLink } = useCategories()
 
 const isMenuOpen = ref(false)
 const isCategoryOpen = ref(false)

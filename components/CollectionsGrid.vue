@@ -42,30 +42,55 @@
 </template>
 
 <script setup>
-const collections = [
+import { computed } from 'vue'
+
+const { locale } = useI18n()
+
+const baseCollections = [
   {
     name: 'Cafe & Resto',
+    name_id: 'Cafe & Resto',
     description: 'Stylish and durable furniture for cafes, restaurants, and bistros.',
+    description_id: 'Furnitur bergaya dan tahan lama untuk kafe, restoran, dan bistro.',
     image: 'https://res.cloudinary.com/dwn4gzaqp/image/upload/v1750857486/cafe_xieolw.webp',
-    link: '/categories/cafe-resto'
+    link_en: '/categories/cafe-resto',
+    link_id: '/categories/cafe-resto'
   },
   {
     name: 'Home Living',
+    name_id: 'Rumah',
     description: 'Comfortable and elegant furniture for residential spaces.',
+    description_id: 'Furnitur nyaman dan elegan untuk hunian Anda.',
     image: 'https://res.cloudinary.com/dwn4gzaqp/image/upload/v1750855824/living_room_uxhsfe.webp',
-    link: '/categories/home-living'
+    link_en: '/categories/home-living',
+    link_id: '/categories/rumah'
   },
   {
     name: 'Institutions',
+    name_id: 'Sekolah',
     description: 'Durable furniture designed for schools and institutions.',
+    description_id: 'Meja dan kursi kokoh untuk sekolah dan instansi.',
     image: 'https://res.cloudinary.com/dwn4gzaqp/image/upload/v1750857308/school_xdg9z3.webp',
-    link: '/categories/institutions'
+    link_en: '/categories/institutions',
+    link_id: '/categories/sekolah'
   },
   {
     name: 'Structures',
+    name_id: 'Struktur',
     description: 'Quality structures for indoor and outdoor spaces.',
+    description_id: 'Gazebo dan struktur kayu berkualitas untuk indoor & outdoor.',
     image: 'https://res.cloudinary.com/dwn4gzaqp/image/upload/v1750860966/sekar-ayu-spa-salon-bungalow_onnd0f.webp',
-    link: '/categories/structures'
+    link_en: '/categories/structures',
+    link_id: '/categories/struktur'
   },
 ]
+
+const collections = computed(() =>
+  baseCollections.map((item) => ({
+    name: locale.value === 'id' ? item.name_id : item.name,
+    description: locale.value === 'id' ? item.description_id : item.description,
+    image: item.image,
+    link: locale.value === 'id' ? item.link_id : item.link_en,
+  }))
+)
 </script>
