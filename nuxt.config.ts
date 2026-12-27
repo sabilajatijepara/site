@@ -28,8 +28,13 @@ export default defineNuxtConfig({
   
   routeRules: {
     '/categories': { redirect: '/products' },
-    '/categories/Sekolah': { redirect: '/categories/institutions' },
-    '/categories/Cafe': { redirect: '/categories/cafe-resto' },
+    '/categories/Sekolah': { redirect: { to: '/categories/institutions', statusCode: 301 } },
+    '/categories/Cafe': { redirect: { to: '/categories/cafe-resto', statusCode: 301 } },
+    '/categories/meja': { redirect: { to: '/categories/tables', statusCode: 301 } },
+    '/categories/kursi': { redirect: { to: '/categories/chairs', statusCode: 301 } },
+    '/id/categories/home-living': { redirect: { to: '/id/categories/rumah', statusCode: 301 } },
+    '/id/categories/institutions': { redirect: { to: '/id/categories/sekolah', statusCode: 301 } },
+    '/id/categories/structures': { redirect: { to: '/id/categories/struktur', statusCode: 301 } },
     '/contact': { redirect: '/contacts' },
     '/blog': { redirect: 'https://blog.sabilajati.com' },
     '/products': catalogIsrRule,

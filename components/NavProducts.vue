@@ -99,14 +99,14 @@
           <!-- Language Switcher -->
           <div class="ml-2 flex items-center space-x-1 text-xs font-semibold rounded-full p-1 bg-black/5 border border-black/10 text-stone-800">
             <NuxtLink
-              :to="switchLocalePath('en')"
+              :to="localeTarget('en')"
               class="px-2 py-0.5 rounded-full transition"
               :class="locale === 'en' ? 'bg-stone-900 text-white shadow-sm' : 'opacity-70 hover:opacity-100'"
             >
               EN
             </NuxtLink>
             <NuxtLink
-              :to="switchLocalePath('id')"
+              :to="localeTarget('id')"
               class="px-2 py-0.5 rounded-full transition"
               :class="locale === 'id' ? 'bg-stone-900 text-white shadow-sm' : 'opacity-70 hover:opacity-100'"
             >
@@ -215,7 +215,7 @@
 
           <div class="flex items-center space-x-3 text-sm font-semibold">
             <NuxtLink
-              :to="switchLocalePath('en')"
+              :to="localeTarget('en')"
               @click="toggleMenu"
               class="px-4 py-2 rounded-full border transition"
               :class="locale === 'en' ? 'bg-stone-900 text-white border-stone-900' : 'border-stone-300 text-stone-700'"
@@ -223,7 +223,7 @@
               English
             </NuxtLink>
             <NuxtLink
-              :to="switchLocalePath('id')"
+              :to="localeTarget('id')"
               @click="toggleMenu"
               class="px-4 py-2 rounded-full border transition"
               :class="locale === 'id' ? 'bg-stone-900 text-white border-stone-900' : 'border-stone-300 text-stone-700'"
@@ -257,6 +257,20 @@ const isProductsIndex = computed(() =>
 const isCategoryRoute = computed(() =>
   route.path.includes('/categories/')
 )
+
+function localeTarget(targetLocale: 'en' | 'id') {
+  if (isCategoryRoute.value) {
+    const slug = String(route.params.slug || '')
+    const matched = categories.find(
+      (c) => c.link_en.endsWith(`/${slug}`) || c.link_id.endsWith(`/${slug}`)
+    )
+    if (matched) {
+      const base = categoryLink(matched, targetLocale)
+      return targetLocale === 'id' ? `/id${base}` : base
+    }
+  }
+  return switchLocalePath(targetLocale)
+}
 
 function toggleMenu() {
   isMenuOpen.value = !isMenuOpen.value
